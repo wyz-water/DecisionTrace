@@ -62,6 +62,16 @@ def update_commitment_status(
             detail="New status is the same as current status"
         )
 
+    transitions = {
+        "OPEN": {"IN_PROGRESS", "DELAYED", "BLOCKED", "COMPLETED"},
+        "IN_PROGRESS": {"OPEN", "DELAYED", "BLOCKED", "COMPLETED"},
+        "DELAYED": {"OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED"},
+        "BLOCKED": {"OPEN", "IN_PROGRESS", "DELAYED", "COMPLETED"},
+        "COMPLETED": set(),
+    }
+    if new_status not in transitions.get(old_status, set()):
+        raise HTTPException(400, "Completed tasks are terminal; reopening is not supported")
+
     history = CommitmentHistory(
         commitment_id=commitment.id,
         old_status=old_status,

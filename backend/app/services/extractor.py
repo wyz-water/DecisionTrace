@@ -3,8 +3,8 @@
 Two backends:
 
 - Rule-based extraction (default): regex patterns over sentences.
-- LLM extraction: used when the DEEPSEEK_API_KEY environment variable
-  is set, with automatic fallback to rules on any failure.
+- LLM extraction: explicitly enabled via DECISIONTRACE_EXTRACTION_MODE=llm
+  with a DEEPSEEK_API_KEY; automatic rule fallback on failure.
 
 Extraction output is always a *candidate*, never an authoritative
 record. Humans review and confirm it — per maker, each reviewer
@@ -56,15 +56,16 @@ DECISION_PATTERNS = [
     # strips separable verb prefixes (采用/使用/选择) but keeps verbs
     # that are part of the decision ("迁移到云" stays whole).
     re.compile(
-        r"(?:(?P<author>[一-龥]{2,3})\s*)?"
-        r"(?:我们|团队)?\s*(?:决定|确定)\s*"
-        r"(?P<title>[^,，。;；!！?？]+)",
+        r"^(?:(?:我们|团队|大家|小组)|(?P<author>[一-龥]{2,3}))?\s*"
+        r"(?:已经|已)?(?:决定|确定)\s*"
+        r"(?P<title>[^,，。;；!！?？]+?)"
+        r"(?:[，,]?\s*(?:因为|由于|理由是)\s*(?P<rationale>[^。；;!！?？]+))?$",
     ),
 ]
 
 # Chinese full-width punctuation ends sentences too (。;); the team's
 # discussions are mixed-language. The full-width comma splits clauses.
-SENTENCE_SPLIT = re.compile(r"[.;!?\n。；，]+")
+SENTENCE_SPLIT = re.compile(r"[.;!?\n。；！？]+")
 
 # Chinese words that look like a person but are not one.
 AUTHOR_NOISE_CN = {
@@ -97,6 +98,11 @@ def rule_based_extract(text):
         if not sentence:
             continue
 
+        # Conservative guard against proposals, uncertainty and negation
+        # around the decision predicate (not negative words in a rationale).
+        head = re.split(r"因为|由于|because", sentence, maxsplit=1, flags=re.IGNORECASE)[0]
+        if re.search(r"(?:尚未|还未|还没|未|没有|并未|不曾|暂不|不能|不|是否|考虑|建议|可能|拟)\s*(?:决定|确定)", head):
+            continue
         for pattern in DECISION_PATTERNS:
             match = pattern.search(sentence)
 
@@ -186,43 +192,53 @@ def _extract_via_llm(text):
     return json.loads(content).get("candidates")
 
 
-def extract_candidates(text):
-    """Run extraction; LLM first, falling back to rules."""
-    try:
-        llm_candidates = _extract_via_llm(text)
-    except Exception:
-        llm_candidates = None
+def extract_candidates(text, mode=None):
+    """Rules by default; llm explicitly requests DeepSeek with fallback.
 
-    if llm_candidates is not None:
-        candidates = _normalize(llm_candidates)
-        if candidates:
-            return candidates
+    Each candidate reports the actual backend, so experiments cannot
+    accidentally treat rule fallback as a successful LLM run.
+    """
+    mode = (mode or os.environ.get("DECISIONTRACE_EXTRACTION_MODE", "rules")).lower()
+    if mode not in {"rules", "llm"}:
+        raise ValueError("Extraction mode must be rules or llm")
+    if mode == "llm":
+        try:
+            raw = _extract_via_llm(text)
+            if isinstance(raw, list):
+                cleaned = _normalize(raw, text)
+                if not raw or cleaned:
+                    return [dict(item, extraction_method="llm") for item in cleaned]
+        except Exception:
+            pass
+    method = "fallback_rules" if mode == "llm" else "rules"
+    return [dict(item, extraction_method=method) for item in rule_based_extract(text)]
 
-    return rule_based_extract(text)
 
-
-def _normalize(candidates):
-    """Keep only well-formed candidates from the LLM response."""
-    allowed_types = {"DECISION"}
-
+def _normalize(candidates, text):
+    """Discard malformed or ungrounded model outputs; do not invent spans."""
     cleaned = []
-
+    if not isinstance(candidates, list):
+        return cleaned
     for item in candidates:
-        if (
-            isinstance(item, dict)
-            and item.get("candidate_type") in allowed_types
-            and isinstance(item.get("payload"), dict)
-        ):
-            source_text = item.get("source_text")
-
-            cleaned.append({
-                "candidate_type": item["candidate_type"],
-                "payload": item["payload"],
-                "source_text": (
-                    source_text if isinstance(source_text, str) else None
-                ),
-            })
-
+        if not isinstance(item, dict) or item.get("candidate_type") != "DECISION":
+            continue
+        payload, source = item.get("payload"), item.get("source_text")
+        if not isinstance(payload, dict) or not isinstance(source, str):
+            continue
+        source = source.strip()
+        title = payload.get("title")
+        if not source or source not in text or not isinstance(title, str) or not title.strip():
+            continue
+        cleaned.append({
+            "candidate_type": "DECISION",
+            "payload": {
+                "title": title.strip(),
+                "rationale": payload.get("rationale") if isinstance(payload.get("rationale"), str) else None,
+                "decided_by": payload.get("decided_by") if isinstance(payload.get("decided_by"), str) else None,
+                "status": "CONFIRMED",
+            },
+            "source_text": source,
+        })
     return cleaned
 
 
@@ -240,6 +256,9 @@ def serialize_candidate(candidate):
         candidate_type=candidate.candidate_type,
         payload=payload,
         source_text=candidate.source_text,
+        original_payload=json.loads(candidate.original_payload) if candidate.original_payload else None,
+        extraction_method=candidate.extraction_method,
+        reviewed_at=candidate.reviewed_at,
         status=candidate.status,
         review_comment=candidate.review_comment,
         created_at=candidate.created_at,

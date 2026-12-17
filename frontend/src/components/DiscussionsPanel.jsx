@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Pagination from "./Pagination";
 import { useI18n } from "../i18n";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 const IMPORT_NAME = /\.(txt|md|markdown|docx|pdf)$/i;
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -17,7 +17,7 @@ const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
  * components/Pagination.jsx for the token list it draws from.
  */
 export default function DiscussionsPanel({ page, projectId, reload }) {
-  const { t, tp, te, formatDate } = useI18n();
+  const { t, tp, te } = useI18n();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [busy, setBusy] = useState(false);

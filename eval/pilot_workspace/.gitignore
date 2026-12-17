@@ -1,0 +1,5 @@
+# Private raw corpus, annotations, results and blinding key.
+# Only share explicitly approved/anonymized aggregate reports.
+*
+!.gitignore
+!README.md

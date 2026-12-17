@@ -3,7 +3,7 @@ import { useI18n } from "../i18n";
 import { personColor } from "../personColors";
 import ExecutionBoard from "./ExecutionBoard.jsx";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 /**
  * The decision chains: one topic's decision evolution, discussed
@@ -17,7 +17,7 @@ export default function ChainPanel({ projectId, decisions }) {
   const [chains, setChains] = useState([]);
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(Boolean(projectId));
 
   const [newChainDecision, setNewChainDecision] = useState("");
   const [nodeCommentDrafts, setNodeCommentDrafts] = useState({});
@@ -58,14 +58,27 @@ export default function ChainPanel({ projectId, decisions }) {
   }
 
   useEffect(() => {
-    if (!projectId) {
-      return;
-    }
-
-    reload(null);
-    setDetail(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId]);
+    if (!projectId) return;
+    const controller = new AbortController();
+    fetch(`${API_URL}/chains?project_id=${projectId}`, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(t("chains.loadFailed"));
+        return response.json();
+      })
+      .then(data => {
+        if (!controller.signal.aborted) {
+          setChains(data);
+          setError("");
+        }
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) setError(te(err.message) || t("chains.loadFailed"));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setBusy(false);
+      });
+    return () => controller.abort();
+  }, [projectId, t, te]);
 
   async function createChain() {
     if (!newChainDecision) {

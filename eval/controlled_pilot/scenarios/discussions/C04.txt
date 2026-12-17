@@ -1,0 +1,6 @@
+The reviewer needs enough context to tell a proposal from a settled decision.
+Mia suggested hiding the original quotation to save space.
+Sam decided to keep the original quotation visible because the reviewer needs to check the evidence.
+We might add a collapsible details panel later.
+If the class asks for more compact cards, we should test that layout first.
+Nobody has approved the alternative layout.

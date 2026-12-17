@@ -1,0 +1,6 @@
+The list of records is difficult to scan when discussions are long.
+Could we search the full conversation rather than only the titles?
+After comparing the two options, we settled on title-based search for this iteration.
+Nora rejected the idea of highlighting all matching words in the original discussion.
+The prototype will still preserve the original text.
+Search ranking is outside today's discussion.

@@ -5,7 +5,7 @@ import StatusBadge from "./StatusBadge";
 import { useI18n } from "../i18n";
 import { personColor } from "../personColors";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 function backendDetail(data) {
   return typeof data.detail === "string"
@@ -47,6 +47,9 @@ export default function CandidatesPanel({
   const [makerFilter, setMakerFilter] = useState(null);
   const [makers, setMakers] = useState([]);
   const [mine, setMine] = useState(null);
+  const filteredQueue = mine?.projectId === projectId &&
+    mine?.maker === makerFilter && mine?.refreshKey === refreshKey ? mine : null;
+  const filteredLoading = Boolean(projectId && makerFilter && !filteredQueue);
 
   // The full maker list for the "review mine" chips (across pages).
   useEffect(() => {
@@ -86,12 +89,10 @@ export default function CandidatesPanel({
   // The filtered queue when a maker chip is active.
   useEffect(() => {
     if (!projectId || !makerFilter) {
-      setMine(null);
       return;
     }
 
     let cancelled = false;
-    setMine({ loading: true, items: [] });
 
     fetch(
       `${API_URL}/candidates?project_id=${projectId}&status=PENDING` +
@@ -104,7 +105,7 @@ export default function CandidatesPanel({
         }
 
         const items = data?.items ?? [];
-        setMine({ loading: false, items });
+        setMine({ projectId, maker: makerFilter, refreshKey, items });
 
         // Nothing left to review for this maker: clear the filter
         // automatically instead of leaving an empty queue.
@@ -114,7 +115,7 @@ export default function CandidatesPanel({
       })
       .catch(() => {
         if (!cancelled) {
-          setMine({ loading: false, items: [] });
+          setMine({ projectId, maker: makerFilter, refreshKey, items: [] });
         }
       });
 
@@ -415,11 +416,10 @@ export default function CandidatesPanel({
                     color: makerFilter === maker ? "#ffffff" : personColor(maker),
                     background: makerFilter === maker ? personColor(maker) : "transparent",
                   }}
-                  onClick={() =>
-                    setMakerFilter(
-                      makerFilter === maker ? null : maker
-                    )
-                  }
+                  onClick={() => {
+                    setMine(null);
+                    setMakerFilter(makerFilter === maker ? null : maker);
+                  }}
                 >
                   {maker}
                 </button>
@@ -429,13 +429,13 @@ export default function CandidatesPanel({
 
           <div
             className={
-              pending.loading
+              pending.loading || filteredLoading
                 ? "candidate-grid is-loading"
                 : "candidate-grid"
             }
-            aria-busy={pending.loading}
+            aria-busy={pending.loading || filteredLoading}
           >
-            {(makerFilter ? mine?.items ?? [] : pending.items).map(
+            {(makerFilter ? filteredQueue?.items ?? [] : pending.items).map(
               renderCard
             )}
           </div>

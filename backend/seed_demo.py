@@ -40,6 +40,7 @@ def wipe(conn):
 
 
 def build():
+    import app.main  # registers/creates tables and applies additive migrations
     conn = sqlite3.connect(DATABASE)
     wipe(conn)
 

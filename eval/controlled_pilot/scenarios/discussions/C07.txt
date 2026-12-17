@@ -1,0 +1,6 @@
+The status page sometimes shows information that is no longer current.
+Ben proposed refreshing every second.
+We decided to refresh when a user enters the dashboard because constant polling adds unnecessary requests.
+The interval for any future background refresh remains open.
+Ava will collect examples of stale screens.
+The decision does not introduce real-time synchronization.

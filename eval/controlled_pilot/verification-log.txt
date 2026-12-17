@@ -1,0 +1,37 @@
+Controlled PoC tooling verification (isolated archive source)
+Python 3.13.5
+Command: python -m unittest discover -s eval/controlled_pilot -p test_pilot.py -v
+Temporary synthetic self-test fixtures; mocked model calls. New scenario texts checked only for import.
+Exit code: 0
+
+test_empty_data_rejected (test_pilot.HumanStudyTests.test_empty_data_rejected) ... ok
+test_gate_counts_exclude_pending_and_legacy_originals (test_pilot.HumanStudyTests.test_gate_counts_exclude_pending_and_legacy_originals) ... ok
+test_incomplete_pair_rejected (test_pilot.HumanStudyTests.test_incomplete_pair_rejected) ... ok
+test_minutes_and_report (test_pilot.HumanStudyTests.test_minutes_and_report) ... ok
+test_review_denominator_and_savings (test_pilot.HumanStudyTests.test_review_denominator_and_savings) ... ok
+test_adoption_threshold (test_pilot.PilotTests.test_adoption_threshold) ... ok
+test_agreement_both_negatives_and_fields (test_pilot.PilotTests.test_agreement_both_negatives_and_fields) ... ok
+test_controlled_set_prepare_without_predictions (test_pilot.PilotTests.test_controlled_set_prepare_without_predictions) ... ok
+test_duplicate_annotator_rejected (test_pilot.PilotTests.test_duplicate_annotator_rejected) ... ok
+test_failed_model_no_fallback (test_pilot.PilotTests.test_failed_model_no_fallback) ... ok
+test_freeze_hash_detects_edit (test_pilot.PilotTests.test_freeze_hash_detects_edit) ... ok
+test_invalid_span_rejected (test_pilot.PilotTests.test_invalid_span_rejected) ... ok
+test_low_agreement_blocks_freeze (test_pilot.PilotTests.test_low_agreement_blocks_freeze) ... ok
+test_missing_negative_label_rejected (test_pilot.PilotTests.test_missing_negative_label_rejected) ... ok
+test_model_requires_permission_flag (test_pilot.PilotTests.test_model_requires_permission_flag) ... ok
+test_model_response_filters_unverified_source_and_usage (test_pilot.PilotTests.test_model_response_filters_unverified_source_and_usage) ... ok
+test_modified_predictions_after_scoring_block_reveal (test_pilot.PilotTests.test_modified_predictions_after_scoring_block_reveal) ... ok
+test_prepare_real_rejects_unapproved_provenance (test_pilot.PilotTests.test_prepare_real_rejects_unapproved_provenance) ... ok
+test_rules_only_workflow (test_pilot.PilotTests.test_rules_only_workflow) ... ok
+test_separate_scorer_handoff (test_pilot.PilotTests.test_separate_scorer_handoff) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.218s
+
+OK
+
+Default CLI preparation: python eval/controlled_pilot/pilot.py prepare
+Exit code: 0; 20 discussions / 120 units; no predictions, frozen reference or annotations generated.
+Browser test via Chromium set_content, not direct Windows file URL: exit code 0
+PASS: controlled corpus loaded (20 discussions/120 units); fictional status; labeling progress, draft download, role reset; no uncaught JavaScript errors.
+

@@ -1701,9 +1701,9 @@ body {
 
 .field-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
   gap: 10px;
-  align-items: center;
+  align-items: start;
 }
 
 .field-row span {
@@ -1713,10 +1713,19 @@ body {
 
 .field-row strong {
   font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.field-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .field-row input {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 8px 10px;
 
   border: 1px solid #d8dce5;
@@ -4817,3 +4826,8 @@ html[lang="zh-CN"] .severity-badge {
 .teacher-chain-review:last-child {
   border-bottom: none;
 }
+
+.dependency-editor { margin: 12px 0; padding: 12px; border: 1px solid #d0d5dd; border-radius: 8px; }
+.dependency-editor .execution-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.dependency-editor select { min-width: 0; max-width: 100%; }
+.dependency-editor-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }

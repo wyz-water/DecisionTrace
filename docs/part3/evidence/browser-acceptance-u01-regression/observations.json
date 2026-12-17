@@ -1,0 +1,1091 @@
+{
+  "run": "PartIII-U01-Regression-20261217-112126",
+  "scope": "DecisionTrace Part III U01 targeted localization regression",
+  "started_at": "2026-12-17T11:21:26",
+  "frontend": "http://localhost:5173",
+  "backend": "http://127.0.0.1:8000",
+  "document": "D:\\DecisionTrace\\docs\\part3\\11-localization-regression.md",
+  "source_file": "D:\\DecisionTrace\\eval\\controlled_pilot\\scenarios\\discussions\\C02.txt",
+  "original_acceptance_project": "Part III Acceptance Test",
+  "original_project_id": 8,
+  "first_acceptance_evidence": "C:\\Users\\lenovo\\Documents\\Codex\\2026-12-14\\nin\\outputs\\PartIII-Acceptance-20261217-110237",
+  "first_acceptance_evidence_sha256_before": "ecfd709e9667e2e64d92f894bc2f7e1b64b4797ea33467f56566743fc5e30c3c",
+  "temporary_project_name": "U01 Localization Import 20261217-112126",
+  "checks": [
+    {
+      "id": "U01-CANDIDATE-ZH",
+      "requirement": "项目 #8 已确认候选在中文下显示正常字段名、已确认状态，用户内容保持原语言",
+      "status": "PASS",
+      "expected": {
+        "fields": [
+          {
+            "label": "标题",
+            "value": "individual accounts for the production design"
+          },
+          {
+            "label": "理由",
+            "value": "actions need to be attributed to a person"
+          },
+          {
+            "label": "决策人",
+            "value": "Rina"
+          }
+        ],
+        "status": "已确认",
+        "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+        "machineKeys": []
+      },
+      "observed": {
+        "fields": [
+          {
+            "label": "标题",
+            "value": "individual accounts for the production design"
+          },
+          {
+            "label": "理由",
+            "value": "actions need to be attributed to a person"
+          },
+          {
+            "label": "决策人",
+            "value": "Rina"
+          }
+        ],
+        "status": "已确认",
+        "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+        "machineKeys": []
+      },
+      "screenshots": [
+        "01-project8-candidates-zh.png"
+      ]
+    },
+    {
+      "id": "U01-CANDIDATE-EN",
+      "requirement": "项目 #8 已确认候选在英文下显示正常字段名、Confirmed 状态，用户内容未被翻译",
+      "status": "PASS",
+      "expected": {
+        "fields": [
+          {
+            "label": "Title",
+            "value": "individual accounts for the production design"
+          },
+          {
+            "label": "Rationale",
+            "value": "actions need to be attributed to a person"
+          },
+          {
+            "label": "Decision maker",
+            "value": "Rina"
+          }
+        ],
+        "status": "Confirmed",
+        "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+        "machineKeys": []
+      },
+      "observed": {
+        "fields": [
+          {
+            "label": "Title",
+            "value": "individual accounts for the production design"
+          },
+          {
+            "label": "Rationale",
+            "value": "actions need to be attributed to a person"
+          },
+          {
+            "label": "Decision maker",
+            "value": "Rina"
+          }
+        ],
+        "status": "Confirmed",
+        "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+        "machineKeys": []
+      },
+      "screenshots": [
+        "02-project8-candidates-en.png"
+      ]
+    },
+    {
+      "id": "U01-STATUS-TASKS-EN",
+      "requirement": "项目 #8 英文任务标签与计算状态正确，语言切换并刷新后数据保持 A DONE、B READY、C READY、A→B",
+      "status": "PASS",
+      "expected": {
+        "task_statuses": {
+          "Design account data model": [
+            "Completed",
+            "Done"
+          ],
+          "Implement login functionality": [
+            "Open",
+            "No blockers"
+          ],
+          "Test account authentication": [
+            "Open",
+            "No blockers"
+          ]
+        },
+        "subtitle_contains": "deterministic checks for cycles, blockers and ordering",
+        "project_unchanged_after_refresh": true
+      },
+      "observed": {
+        "task_rows": [
+          [
+            "Design account data model",
+            "Completed",
+            "Done"
+          ],
+          [
+            "Test account authentication",
+            "Open",
+            "No blockers"
+          ],
+          [
+            "Implement login functionality",
+            "Open",
+            "No blockers"
+          ]
+        ],
+        "subtitle": "Approved chains and their tasks, in execution order — with deterministic checks for cycles, blockers and ordering.",
+        "project_unchanged_after_refresh": true
+      },
+      "screenshots": [
+        "03-project8-tasks-en-after-refresh.png"
+      ]
+    },
+    {
+      "id": "U01-STATUS-TASKS-ZH",
+      "requirement": "项目 #8 中文任务标签为待开始/已完成、就绪提示正确，切回中文并刷新后数据仍为 A DONE、B READY、C READY、A→B",
+      "status": "PASS",
+      "expected": {
+        "task_statuses": {
+          "Design account data model": [
+            "已完成",
+            "已完成"
+          ],
+          "Implement login functionality": [
+            "待开始",
+            "无阻塞"
+          ],
+          "Test account authentication": [
+            "待开始",
+            "无阻塞"
+          ]
+        },
+        "subtitle_contains": "规则检查循环依赖、阻塞与顺序错误",
+        "project_unchanged_after_refresh": true
+      },
+      "observed": {
+        "task_rows": [
+          [
+            "Design account data model",
+            "已完成",
+            "已完成"
+          ],
+          [
+            "Test account authentication",
+            "待开始",
+            "无阻塞"
+          ],
+          [
+            "Implement login functionality",
+            "待开始",
+            "无阻塞"
+          ]
+        ],
+        "subtitle": "已认可的链及其任务,按执行顺序排列 —— 规则检查循环依赖、阻塞与顺序错误。",
+        "project_unchanged_after_refresh": true
+      },
+      "screenshots": [
+        "04-project8-tasks-zh-after-refresh.png"
+      ]
+    },
+    {
+      "id": "U01-IMPORT-NOTICE-ZH",
+      "requirement": "临时项目在中文界面导入 C02.txt 后显示可读中文导入结果",
+      "status": "PASS",
+      "expected": "已导入 C02.txt（UTF-8），生成 1 个候选。",
+      "observed": "已导入 C02.txt（UTF-8），生成 1 个候选。",
+      "screenshots": [
+        "05-temp-project-import-notice-zh.png"
+      ]
+    },
+    {
+      "id": "U01-IMPORT-NOTICE-EN",
+      "requirement": "临时项目在英文界面重新导入 C02.txt 后显示可读英文单数导入结果",
+      "status": "PASS",
+      "expected": "Imported C02.txt (UTF-8); created 1 candidate.",
+      "observed": "Imported C02.txt (UTF-8); created 1 candidate.",
+      "screenshots": [
+        "06-temp-project-import-notice-en.png"
+      ]
+    },
+    {
+      "id": "U01-GRAPH-READINESS-EN",
+      "requirement": "英文拓扑节点同时显示生命周期状态与计算就绪状态，A 为 Completed/Done，B、C 为 Open/Ready，仅 A→B 一条边",
+      "status": "PASS",
+      "expected": {
+        "Rina": [
+          "#11 · Completed",
+          "Readiness: Done"
+        ],
+        "Leo": [
+          "#12 · Open",
+          "Readiness: Ready"
+        ],
+        "Sam": [
+          "#13 · Open",
+          "Readiness: Ready"
+        ],
+        "lines": 1
+      },
+      "observed": {
+        "nodes": [
+          {
+            "owner": "Rina",
+            "lifecycle": "#11 · Completed",
+            "readiness": "Readiness: Done",
+            "texts": [
+              "Rina",
+              "#11 · Completed",
+              "Readiness: Done"
+            ]
+          },
+          {
+            "owner": "Sam",
+            "lifecycle": "#13 · Open",
+            "readiness": "Readiness: Ready",
+            "texts": [
+              "Sam",
+              "#13 · Open",
+              "Readiness: Ready"
+            ]
+          },
+          {
+            "owner": "Leo",
+            "lifecycle": "#12 · Open",
+            "readiness": "Readiness: Ready",
+            "texts": [
+              "Leo",
+              "#12 · Open",
+              "Readiness: Ready"
+            ]
+          }
+        ],
+        "lines": 1
+      },
+      "screenshots": [
+        "07-project8-topology-readiness-en.png"
+      ]
+    },
+    {
+      "id": "U01-CYCLE-ERROR-EN",
+      "requirement": "英文界面尝试 B→A 时拒绝形成环，提示 Dependency would create a cycle，任务与边不变",
+      "status": "PASS",
+      "expected": {
+        "message": "Dependency would create a cycle",
+        "project8_unchanged": true,
+        "lines": 1
+      },
+      "observed": {
+        "message": "Dependency would create a cycle",
+        "project8_unchanged": true,
+        "lines": 1
+      },
+      "screenshots": [
+        "08-project8-cycle-error-en.png"
+      ]
+    },
+    {
+      "id": "U01-GRAPH-READINESS-ZH",
+      "requirement": "中文拓扑节点同时显示生命周期状态与计算就绪状态，Rina 已完成/已完成，Leo、Sam 待开始/就绪，仅 A→B 一条边",
+      "status": "PASS",
+      "expected": {
+        "Rina": [
+          "#11 · 已完成",
+          "执行就绪：已完成"
+        ],
+        "Leo": [
+          "#12 · 待开始",
+          "执行就绪：就绪"
+        ],
+        "Sam": [
+          "#13 · 待开始",
+          "执行就绪：就绪"
+        ],
+        "lines": 1
+      },
+      "observed": {
+        "nodes": [
+          {
+            "owner": "Rina",
+            "lifecycle": "#11 · 已完成",
+            "readiness": "执行就绪：已完成",
+            "texts": [
+              "Rina",
+              "#11 · 已完成",
+              "执行就绪：已完成"
+            ]
+          },
+          {
+            "owner": "Sam",
+            "lifecycle": "#13 · 待开始",
+            "readiness": "执行就绪：就绪",
+            "texts": [
+              "Sam",
+              "#13 · 待开始",
+              "执行就绪：就绪"
+            ]
+          },
+          {
+            "owner": "Leo",
+            "lifecycle": "#12 · 待开始",
+            "readiness": "执行就绪：就绪",
+            "texts": [
+              "Leo",
+              "#12 · 待开始",
+              "执行就绪：就绪"
+            ]
+          }
+        ],
+        "lines": 1
+      },
+      "screenshots": [
+        "09-project8-topology-readiness-zh.png"
+      ]
+    },
+    {
+      "id": "U01-CYCLE-ERROR-ZH",
+      "requirement": "中文界面尝试 B→A 时拒绝形成环，提示“该依赖会形成循环，无法添加。”，任务与边不变",
+      "status": "PASS",
+      "expected": {
+        "message": "该依赖会形成循环，无法添加。",
+        "project8_unchanged": true,
+        "lines": 1
+      },
+      "observed": {
+        "message": "该依赖会形成循环，无法添加。",
+        "project8_unchanged": true,
+        "lines": 1
+      },
+      "screenshots": [
+        "10-project8-cycle-error-zh.png"
+      ]
+    },
+    {
+      "id": "U01-TEACHER-PROGRESS-ZH",
+      "requirement": "中文导师进度看板只读，并同步显示三任务本地化状态、拓扑图双行状态和一条 A→B 边",
+      "status": "PASS",
+      "expected": {
+        "tasks": "A 已完成/已完成；B、C 待开始/无阻塞",
+        "graph": "Rina #11·已完成 / 执行就绪：已完成；Leo、Sam Open→待开始 / 执行就绪：就绪",
+        "read_only": true
+      },
+      "observed": {
+        "tasks": [
+          [
+            "Design account data model",
+            "已完成",
+            "已完成"
+          ],
+          [
+            "Test account authentication",
+            "待开始",
+            "无阻塞"
+          ],
+          [
+            "Implement login functionality",
+            "待开始",
+            "无阻塞"
+          ]
+        ],
+        "graph": {
+          "language": "zh-CN",
+          "nodes": [
+            {
+              "owner": "Rina",
+              "lifecycle": "#11 · 已完成",
+              "readiness": "执行就绪：已完成",
+              "texts": [
+                "Rina",
+                "#11 · 已完成",
+                "执行就绪：已完成"
+              ]
+            },
+            {
+              "owner": "Sam",
+              "lifecycle": "#13 · 待开始",
+              "readiness": "执行就绪：就绪",
+              "texts": [
+                "Sam",
+                "#13 · 待开始",
+                "执行就绪：就绪"
+              ]
+            },
+            {
+              "owner": "Leo",
+              "lifecycle": "#12 · 待开始",
+              "readiness": "执行就绪：就绪",
+              "texts": [
+                "Leo",
+                "#12 · 待开始",
+                "执行就绪：就绪"
+              ]
+            }
+          ],
+          "lines": 1,
+          "dependencyRows": []
+        },
+        "edit_controls": {
+          "controls": [],
+          "statusEditors": 0,
+          "taskInputs": 0,
+          "text": "Part III Acceptance Test\n进行中的决策\n1\nindividual accounts for the production design\n划分任务承诺\n3 个任务\n1\n Rina\nDesign account data model\n已完成\n已完成\n2\n Sam\nTest account authentication\n待开始\n无阻塞\n3\n Leo\nImplement login functionality\n待开始\n无阻塞\n拓扑排序图\nRina\n#11 · 已完成\n执行就绪：已完成\nSam\n#13 · 待开始\n执行就绪：就绪\nLeo\n#12 · 待开始\n执行就绪：就绪\n问题\n\n没有问题 —— 执行顺序成立。"
+        }
+      },
+      "screenshots": [
+        "11-project8-teacher-progress-zh.png"
+      ]
+    },
+    {
+      "id": "U01-TEACHER-PROGRESS-EN",
+      "requirement": "英文导师进度看板同步显示 Completed/Done、Open/Ready/No blockers 与一条 A→B 边",
+      "status": "PASS",
+      "expected": {
+        "tasks": "A Completed/Done；B、C Open/No blockers",
+        "graph": "Rina #11·Completed / Readiness: Done；Leo、Sam #12/#13·Open / Readiness: Ready"
+      },
+      "observed": {
+        "tasks": [
+          [
+            "Design account data model",
+            "Completed",
+            "Done"
+          ],
+          [
+            "Test account authentication",
+            "Open",
+            "No blockers"
+          ],
+          [
+            "Implement login functionality",
+            "Open",
+            "No blockers"
+          ]
+        ],
+        "graph": {
+          "language": "en",
+          "nodes": [
+            {
+              "owner": "Rina",
+              "lifecycle": "#11 · Completed",
+              "readiness": "Readiness: Done",
+              "texts": [
+                "Rina",
+                "#11 · Completed",
+                "Readiness: Done"
+              ]
+            },
+            {
+              "owner": "Sam",
+              "lifecycle": "#13 · Open",
+              "readiness": "Readiness: Ready",
+              "texts": [
+                "Sam",
+                "#13 · Open",
+                "Readiness: Ready"
+              ]
+            },
+            {
+              "owner": "Leo",
+              "lifecycle": "#12 · Open",
+              "readiness": "Readiness: Ready",
+              "texts": [
+                "Leo",
+                "#12 · Open",
+                "Readiness: Ready"
+              ]
+            }
+          ],
+          "lines": 1,
+          "dependencyRows": []
+        }
+      },
+      "screenshots": [
+        "12-project8-teacher-progress-en.png"
+      ]
+    },
+    {
+      "id": "U01-FINAL-PERSISTENCE",
+      "requirement": "语言来回切换、两次刷新与两次被拒的循环尝试后，项目 #8 仍选中且持久化状态为 A DONE、B READY、C READY、仅一条 A→B 边",
+      "status": "PASS",
+      "expected": {
+        "project": "Part III Acceptance Test",
+        "locale": "zh-CN",
+        "tasks": "A DONE、B READY、C READY",
+        "edges": [
+          [
+            11,
+            12
+          ]
+        ],
+        "project8_api_equals_before": true
+      },
+      "observed": {
+        "project": "Part III Acceptance Test",
+        "locale": "zh-CN",
+        "tasks": {
+          "Design account data model": {
+            "id": 11,
+            "owner": "Rina",
+            "status": "COMPLETED",
+            "state": "DONE",
+            "waiting_on": [],
+            "blocked_by": []
+          },
+          "Test account authentication": {
+            "id": 13,
+            "owner": "Sam",
+            "status": "OPEN",
+            "state": "READY",
+            "waiting_on": [],
+            "blocked_by": []
+          },
+          "Implement login functionality": {
+            "id": 12,
+            "owner": "Leo",
+            "status": "OPEN",
+            "state": "READY",
+            "waiting_on": [],
+            "blocked_by": []
+          }
+        },
+        "edges": [
+          [
+            11,
+            12
+          ]
+        ],
+        "project8_api_equals_before": true
+      },
+      "screenshots": [
+        "13-project8-final-zh-after-refresh.png"
+      ]
+    },
+    {
+      "id": "EVIDENCE-INTEGRITY",
+      "requirement": "首次验收证据目录未被覆盖或修改",
+      "status": "PASS",
+      "expected": {
+        "sha256": "ecfd709e9667e2e64d92f894bc2f7e1b64b4797ea33467f56566743fc5e30c3c",
+        "unchanged": true
+      },
+      "observed": {
+        "sha256": "ecfd709e9667e2e64d92f894bc2f7e1b64b4797ea33467f56566743fc5e30c3c",
+        "unchanged": true
+      },
+      "screenshots": []
+    }
+  ],
+  "screenshots": [
+    "01-project8-candidates-zh.png",
+    "02-project8-candidates-en.png",
+    "03-project8-tasks-en-after-refresh.png",
+    "04-project8-tasks-zh-after-refresh.png",
+    "05-temp-project-import-notice-zh.png",
+    "06-temp-project-import-notice-en.png",
+    "07-project8-topology-readiness-en.png",
+    "08-project8-cycle-error-en.png",
+    "09-project8-topology-readiness-zh.png",
+    "10-project8-cycle-error-zh.png",
+    "11-project8-teacher-progress-zh.png",
+    "12-project8-teacher-progress-en.png",
+    "13-project8-final-zh-after-refresh.png"
+  ],
+  "notes": [
+    "导入提示是触发时生成的瞬时字符串：中文导入后不刷新直接切到英文，屏幕上的旧提示仍保持中文；刷新清除旧提示后，在英文环境重新导入即可得到可读英文提示。本次按“各语言环境下新导入的提示”判定通过。",
+    "循环错误是请求触发时生成的瞬时字符串：英文错误出现后不刷新直接切到中文，旧错误仍保持英文；重新进入拓扑图并在中文环境下再次尝试，得到正确中文提示。本次按各语言环境下新触发的错误提示判定通过。",
+    "为分别验证两种语言的导入提示，同一独立临时项目中先中文导入 C02.txt、刷新后在英文下再次导入；原验收项目 #8 未新增讨论或候选。",
+    "所有写在原项目 #8 上的操作均为读取、切换语言/视图/刷新，以及对 UI 的两次被拒绝的循环依赖尝试；项目 #8 API 快照前后完全一致。"
+  ],
+  "static_checks": {
+    "node_check_i18n_acceptance": {
+      "command": "node scripts/check_i18n_acceptance.mjs",
+      "status": "PASS",
+      "output": "PASS: 286 matching locale keys; 259 required call-site/status/error keys; interpolation, plural forms and graph label wiring."
+    },
+    "npm_run_lint": {
+      "command": "npm run lint",
+      "status": "PASS",
+      "output": "eslint . exited 0 with no reported findings."
+    }
+  },
+  "browser": "Chrome/159.0.8154.58",
+  "commit": "4e2e7c64b3af565b19e1ff204977045b3af411fd",
+  "project8_before": {
+    "candidate_count": 1,
+    "candidate_status": "CONFIRMED",
+    "candidate_payload": {
+      "title": "individual accounts for the production design",
+      "rationale": "actions need to be attributed to a person",
+      "decided_by": "Rina",
+      "status": "CONFIRMED"
+    },
+    "candidate_excerpt": "Rina chose individual accounts for the production design because actions need to be attributed to a person",
+    "task_states": {
+      "Design account data model": {
+        "id": 11,
+        "owner": "Rina",
+        "status": "COMPLETED",
+        "state": "DONE",
+        "waiting_on": [],
+        "blocked_by": []
+      },
+      "Test account authentication": {
+        "id": 13,
+        "owner": "Sam",
+        "status": "OPEN",
+        "state": "READY",
+        "waiting_on": [],
+        "blocked_by": []
+      },
+      "Implement login functionality": {
+        "id": 12,
+        "owner": "Leo",
+        "status": "OPEN",
+        "state": "READY",
+        "waiting_on": [],
+        "blocked_by": []
+      }
+    },
+    "edges": [
+      [
+        11,
+        12
+      ]
+    ],
+    "has_cycles": false
+  },
+  "candidate_zh": {
+    "language": "zh-CN",
+    "status": "已确认",
+    "statusClass": "status-badge status-confirmed",
+    "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+    "fields": [
+      {
+        "label": "标题",
+        "value": "individual accounts for the production design"
+      },
+      {
+        "label": "理由",
+        "value": "actions need to be attributed to a person"
+      },
+      {
+        "label": "决策人",
+        "value": "Rina"
+      }
+    ],
+    "machineKeys": [],
+    "text": "决策\nRina\n已确认\n来自讨论 #71\n\n“Rina chose individual accounts for the production design because actions need to be attributed to a person”\n\n标题\nindividual accounts for the production design\n理由\nactions need to be attributed to a person\n决策人\nRina"
+  },
+  "candidate_en": {
+    "language": "en",
+    "status": "Confirmed",
+    "statusClass": "status-badge status-confirmed",
+    "excerpt": "“Rina chose individual accounts for the production design because actions need to be attributed to a person”",
+    "fields": [
+      {
+        "label": "Title",
+        "value": "individual accounts for the production design"
+      },
+      {
+        "label": "Rationale",
+        "value": "actions need to be attributed to a person"
+      },
+      {
+        "label": "Decision maker",
+        "value": "Rina"
+      }
+    ],
+    "machineKeys": [],
+    "text": "DECISION\nRina\nConfirmed\nfrom discussion #71\n\n“Rina chose individual accounts for the production design because actions need to be attributed to a person”\n\nTitle\nindividual accounts for the production design\nRationale\nactions need to be attributed to a person\nDecision maker\nRina"
+  },
+  "tasks_en_after_refresh": {
+    "rows": [
+      {
+        "owner": "Rina",
+        "description": "Design account data model",
+        "status": "Completed",
+        "statusClass": "status-badge status-completed",
+        "note": "Done",
+        "text": "1\n Rina\nDesign account data model\nCompleted\nDone\nChange status"
+      },
+      {
+        "owner": "Sam",
+        "description": "Test account authentication",
+        "status": "Open",
+        "statusClass": "status-badge status-open",
+        "note": "No blockers",
+        "text": "2\n Sam\nTest account authentication\nOpen\nNo blockers\nChange status"
+      },
+      {
+        "owner": "Leo",
+        "description": "Implement login functionality",
+        "status": "Open",
+        "statusClass": "status-badge status-open",
+        "note": "No blockers",
+        "text": "3\n Leo\nImplement login functionality\nOpen\nNo blockers\nChange status"
+      }
+    ],
+    "subtitle": "Approved chains and their tasks, in execution order — with deterministic checks for cycles, blockers and ordering.",
+    "project": "Part III Acceptance Test",
+    "language": "en"
+  },
+  "tasks_zh_after_refresh": {
+    "rows": [
+      {
+        "owner": "Rina",
+        "description": "Design account data model",
+        "status": "已完成",
+        "statusClass": "status-badge status-completed",
+        "note": "已完成",
+        "text": "1\n Rina\nDesign account data model\n已完成\n已完成\n变更状态"
+      },
+      {
+        "owner": "Sam",
+        "description": "Test account authentication",
+        "status": "待开始",
+        "statusClass": "status-badge status-open",
+        "note": "无阻塞",
+        "text": "2\n Sam\nTest account authentication\n待开始\n无阻塞\n变更状态"
+      },
+      {
+        "owner": "Leo",
+        "description": "Implement login functionality",
+        "status": "待开始",
+        "statusClass": "status-badge status-open",
+        "note": "无阻塞",
+        "text": "3\n Leo\nImplement login functionality\n待开始\n无阻塞\n变更状态"
+      }
+    ],
+    "subtitle": "已认可的链及其任务,按执行顺序排列 —— 规则检查循环依赖、阻塞与顺序错误。",
+    "project": "Part III Acceptance Test",
+    "language": "zh-CN"
+  },
+  "notice_after_zh_import_then_live_en_switch": "已导入 C02.txt（UTF-8），生成 1 个候选。",
+  "temporary_project": {
+    "id": 10,
+    "name": "U01 Localization Import 20261217-112126",
+    "description": "Disposable temporary project for U01 localized import regression",
+    "discussions_total": 2,
+    "candidates_total": 2,
+    "notice_zh": "已导入 C02.txt（UTF-8），生成 1 个候选。",
+    "notice_en": "Imported C02.txt (UTF-8); created 1 candidate.",
+    "notice_after_zh_import_then_live_en_switch": "已导入 C02.txt（UTF-8），生成 1 个候选。"
+  },
+  "graph_en_before_attempt": {
+    "language": "en",
+    "nodes": [
+      {
+        "owner": "Rina",
+        "lifecycle": "#11 · Completed",
+        "readiness": "Readiness: Done",
+        "texts": [
+          "Rina",
+          "#11 · Completed",
+          "Readiness: Done"
+        ]
+      },
+      {
+        "owner": "Sam",
+        "lifecycle": "#13 · Open",
+        "readiness": "Readiness: Ready",
+        "texts": [
+          "Sam",
+          "#13 · Open",
+          "Readiness: Ready"
+        ]
+      },
+      {
+        "owner": "Leo",
+        "lifecycle": "#12 · Open",
+        "readiness": "Readiness: Ready",
+        "texts": [
+          "Leo",
+          "#12 · Open",
+          "Readiness: Ready"
+        ]
+      }
+    ],
+    "lines": 1,
+    "dependencyRows": [
+      "Design account data model → Implement login functionality\nRemove"
+    ]
+  },
+  "english_cycle_error_after_live_zh_switch": "",
+  "graph_zh_before_attempt": {
+    "language": "zh-CN",
+    "nodes": [
+      {
+        "owner": "Rina",
+        "lifecycle": "#11 · 已完成",
+        "readiness": "执行就绪：已完成",
+        "texts": [
+          "Rina",
+          "#11 · 已完成",
+          "执行就绪：已完成"
+        ]
+      },
+      {
+        "owner": "Sam",
+        "lifecycle": "#13 · 待开始",
+        "readiness": "执行就绪：就绪",
+        "texts": [
+          "Sam",
+          "#13 · 待开始",
+          "执行就绪：就绪"
+        ]
+      },
+      {
+        "owner": "Leo",
+        "lifecycle": "#12 · 待开始",
+        "readiness": "执行就绪：就绪",
+        "texts": [
+          "Leo",
+          "#12 · 待开始",
+          "执行就绪：就绪"
+        ]
+      }
+    ],
+    "lines": 1,
+    "dependencyRows": [
+      "Design account data model → Implement login functionality\n移除"
+    ]
+  },
+  "cycle_attempts": {
+    "method": "UI form on execute-graph; predecessor Leo/B, successor Rina/A",
+    "english": {
+      "message": "Dependency would create a cycle",
+      "project8_unchanged": true
+    },
+    "chinese": {
+      "message": "该依赖会形成循环，无法添加。",
+      "project8_unchanged": true
+    }
+  },
+  "teacher_progress": {
+    "zh": {
+      "tasks": [
+        {
+          "owner": "Rina",
+          "description": "Design account data model",
+          "status": "已完成",
+          "statusClass": "status-badge status-completed",
+          "note": "已完成",
+          "text": "1\n Rina\nDesign account data model\n已完成\n已完成"
+        },
+        {
+          "owner": "Sam",
+          "description": "Test account authentication",
+          "status": "待开始",
+          "statusClass": "status-badge status-open",
+          "note": "无阻塞",
+          "text": "2\n Sam\nTest account authentication\n待开始\n无阻塞"
+        },
+        {
+          "owner": "Leo",
+          "description": "Implement login functionality",
+          "status": "待开始",
+          "statusClass": "status-badge status-open",
+          "note": "无阻塞",
+          "text": "3\n Leo\nImplement login functionality\n待开始\n无阻塞"
+        }
+      ],
+      "graph": {
+        "language": "zh-CN",
+        "nodes": [
+          {
+            "owner": "Rina",
+            "lifecycle": "#11 · 已完成",
+            "readiness": "执行就绪：已完成",
+            "texts": [
+              "Rina",
+              "#11 · 已完成",
+              "执行就绪：已完成"
+            ]
+          },
+          {
+            "owner": "Sam",
+            "lifecycle": "#13 · 待开始",
+            "readiness": "执行就绪：就绪",
+            "texts": [
+              "Sam",
+              "#13 · 待开始",
+              "执行就绪：就绪"
+            ]
+          },
+          {
+            "owner": "Leo",
+            "lifecycle": "#12 · 待开始",
+            "readiness": "执行就绪：就绪",
+            "texts": [
+              "Leo",
+              "#12 · 待开始",
+              "执行就绪：就绪"
+            ]
+          }
+        ],
+        "lines": 1,
+        "dependencyRows": []
+      },
+      "controls": {
+        "controls": [],
+        "statusEditors": 0,
+        "taskInputs": 0,
+        "text": "Part III Acceptance Test\n进行中的决策\n1\nindividual accounts for the production design\n划分任务承诺\n3 个任务\n1\n Rina\nDesign account data model\n已完成\n已完成\n2\n Sam\nTest account authentication\n待开始\n无阻塞\n3\n Leo\nImplement login functionality\n待开始\n无阻塞\n拓扑排序图\nRina\n#11 · 已完成\n执行就绪：已完成\nSam\n#13 · 待开始\n执行就绪：就绪\nLeo\n#12 · 待开始\n执行就绪：就绪\n问题\n\n没有问题 —— 执行顺序成立。"
+      }
+    },
+    "en": {
+      "tasks": [
+        {
+          "owner": "Rina",
+          "description": "Design account data model",
+          "status": "Completed",
+          "statusClass": "status-badge status-completed",
+          "note": "Done",
+          "text": "1\n Rina\nDesign account data model\nCompleted\nDone"
+        },
+        {
+          "owner": "Sam",
+          "description": "Test account authentication",
+          "status": "Open",
+          "statusClass": "status-badge status-open",
+          "note": "No blockers",
+          "text": "2\n Sam\nTest account authentication\nOpen\nNo blockers"
+        },
+        {
+          "owner": "Leo",
+          "description": "Implement login functionality",
+          "status": "Open",
+          "statusClass": "status-badge status-open",
+          "note": "No blockers",
+          "text": "3\n Leo\nImplement login functionality\nOpen\nNo blockers"
+        }
+      ],
+      "graph": {
+        "language": "en",
+        "nodes": [
+          {
+            "owner": "Rina",
+            "lifecycle": "#11 · Completed",
+            "readiness": "Readiness: Done",
+            "texts": [
+              "Rina",
+              "#11 · Completed",
+              "Readiness: Done"
+            ]
+          },
+          {
+            "owner": "Sam",
+            "lifecycle": "#13 · Open",
+            "readiness": "Readiness: Ready",
+            "texts": [
+              "Sam",
+              "#13 · Open",
+              "Readiness: Ready"
+            ]
+          },
+          {
+            "owner": "Leo",
+            "lifecycle": "#12 · Open",
+            "readiness": "Readiness: Ready",
+            "texts": [
+              "Leo",
+              "#12 · Open",
+              "Readiness: Ready"
+            ]
+          }
+        ],
+        "lines": 1,
+        "dependencyRows": []
+      }
+    }
+  },
+  "project8_after": {
+    "candidate_count": 1,
+    "candidate_status": "CONFIRMED",
+    "candidate_payload": {
+      "title": "individual accounts for the production design",
+      "rationale": "actions need to be attributed to a person",
+      "decided_by": "Rina",
+      "status": "CONFIRMED"
+    },
+    "candidate_excerpt": "Rina chose individual accounts for the production design because actions need to be attributed to a person",
+    "task_states": {
+      "Design account data model": {
+        "id": 11,
+        "owner": "Rina",
+        "status": "COMPLETED",
+        "state": "DONE",
+        "waiting_on": [],
+        "blocked_by": []
+      },
+      "Test account authentication": {
+        "id": 13,
+        "owner": "Sam",
+        "status": "OPEN",
+        "state": "READY",
+        "waiting_on": [],
+        "blocked_by": []
+      },
+      "Implement login functionality": {
+        "id": 12,
+        "owner": "Leo",
+        "status": "OPEN",
+        "state": "READY",
+        "waiting_on": [],
+        "blocked_by": []
+      }
+    },
+    "edges": [
+      [
+        11,
+        12
+      ]
+    ],
+    "has_cycles": false
+  },
+  "final_refresh": {
+    "project": "Part III Acceptance Test",
+    "locale": "zh-CN",
+    "hash": "#execute-tasks",
+    "tasks": [
+      {
+        "owner": "Rina",
+        "description": "Design account data model",
+        "status": "已完成",
+        "statusClass": "status-badge status-completed",
+        "note": "已完成",
+        "text": "1\n Rina\nDesign account data model\n已完成\n已完成\n变更状态"
+      },
+      {
+        "owner": "Sam",
+        "description": "Test account authentication",
+        "status": "待开始",
+        "statusClass": "status-badge status-open",
+        "note": "无阻塞",
+        "text": "2\n Sam\nTest account authentication\n待开始\n无阻塞\n变更状态"
+      },
+      {
+        "owner": "Leo",
+        "description": "Implement login functionality",
+        "status": "待开始",
+        "statusClass": "status-badge status-open",
+        "note": "无阻塞",
+        "text": "3\n Leo\nImplement login functionality\n待开始\n无阻塞\n变更状态"
+      }
+    ]
+  },
+  "first_acceptance_evidence_sha256_after": "ecfd709e9667e2e64d92f894bc2f7e1b64b4797ea33467f56566743fc5e30c3c",
+  "first_acceptance_evidence_unchanged": true,
+  "overall_u01": "PASS",
+  "finished_at": "2026-12-17T11:21:44"
+}

@@ -1,0 +1,6 @@
+The task graph should remain understandable when a chain contains many tasks.
+Emma suggested using color as the only indication of task readiness.
+At the end of the discussion, the group selected text labels as well as color.
+The reason given for considering labels was accessibility.
+Whether completed tasks should be hidden by default is still undecided.
+No implementation has been assigned for that option.

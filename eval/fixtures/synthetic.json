@@ -1,0 +1,250 @@
+[
+  {
+    "discussion_id": "S01",
+    "discussion_text": "Alice decided to use Redis because it scales well.",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Redis",
+          "rationale": "it scales well",
+          "decided_by": "Alice"
+        },
+        "span": "Alice decided to use Redis because it scales well"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S02",
+    "discussion_text": "We decided to use SQLite because deployment is simple.",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "SQLite",
+          "rationale": "deployment is simple",
+          "decided_by": null
+        },
+        "span": "We decided to use SQLite because deployment is simple"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S03",
+    "discussion_text": "王芳决定采用 Redis。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Redis",
+          "rationale": null,
+          "decided_by": "王芳"
+        },
+        "span": "王芳决定采用 Redis"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S04",
+    "discussion_text": "我们决定采用 SQLite，因为部署简单。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "SQLite",
+          "rationale": "部署简单",
+          "decided_by": null
+        },
+        "span": "我们决定采用 SQLite，因为部署简单"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S05",
+    "discussion_text": "我们尚未决定采用 Redis。",
+    "entities": []
+  },
+  {
+    "discussion_id": "S06",
+    "discussion_text": "李明没有决定采用 PostgreSQL。",
+    "entities": []
+  },
+  {
+    "discussion_id": "S07",
+    "discussion_text": "团队确定使用 React，由于成员熟悉 JavaScript。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "React",
+          "rationale": "成员熟悉 JavaScript",
+          "decided_by": null
+        },
+        "span": "团队确定使用 React，由于成员熟悉 JavaScript"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S08",
+    "discussion_text": "我们决定迁移到云。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "迁移到云",
+          "rationale": null,
+          "decided_by": null
+        },
+        "span": "我们决定迁移到云"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S09",
+    "discussion_text": "Alice suggested using Redis. Bob will investigate.",
+    "entities": []
+  },
+  {
+    "discussion_id": "S10",
+    "discussion_text": "Bob chose FastAPI because the API docs are generated. Alice decided to use React.",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "FastAPI",
+          "rationale": "the API docs are generated",
+          "decided_by": "Bob"
+        },
+        "span": "Bob chose FastAPI because the API docs are generated"
+      },
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "React",
+          "rationale": null,
+          "decided_by": "Alice"
+        },
+        "span": "Alice decided to use React"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S11",
+    "discussion_text": "大家讨论了 PostgreSQL 和 SQLite，还没有结论。",
+    "entities": []
+  },
+  {
+    "discussion_id": "S12",
+    "discussion_text": "We plan to use MongoDB if the test succeeds.",
+    "entities": []
+  },
+  {
+    "discussion_id": "S13",
+    "discussion_text": "李静决定使用 PostgreSQL，理由是事务支持。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "PostgreSQL",
+          "rationale": "事务支持",
+          "decided_by": "李静"
+        },
+        "span": "李静决定使用 PostgreSQL，理由是事务支持"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S14",
+    "discussion_text": "The team agreed to use GitHub.",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "GitHub",
+          "rationale": null,
+          "decided_by": null
+        },
+        "span": "The team agreed to use GitHub"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S15",
+    "discussion_text": "We have not decided to use Redis.",
+    "entities": []
+  },
+  {
+    "discussion_id": "S16",
+    "discussion_text": "张三已经决定采用 Vue。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Vue",
+          "rationale": null,
+          "decided_by": "张三"
+        },
+        "span": "张三已经决定采用 Vue"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S17",
+    "discussion_text": "最终选定 PostgreSQL 作为数据库。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "PostgreSQL 作为数据库",
+          "rationale": null,
+          "decided_by": null
+        },
+        "span": "最终选定 PostgreSQL 作为数据库"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S18",
+    "discussion_text": "Our team decided to use Flask. The team discussed authentication.",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Flask",
+          "rationale": null,
+          "decided_by": null
+        },
+        "span": "Our team decided to use Flask"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S19",
+    "discussion_text": "我们决定采用 Redis。王芳决定使用 Docker，因为部署一致。",
+    "entities": [
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Redis",
+          "rationale": null,
+          "decided_by": null
+        },
+        "span": "我们决定采用 Redis"
+      },
+      {
+        "type": "DECISION",
+        "fields": {
+          "title": "Docker",
+          "rationale": "部署一致",
+          "decided_by": "王芳"
+        },
+        "span": "王芳决定使用 Docker，因为部署一致"
+      }
+    ]
+  },
+  {
+    "discussion_id": "S20",
+    "discussion_text": "If Alice decided to use Redis, we should benchmark it first.",
+    "entities": []
+  }
+]

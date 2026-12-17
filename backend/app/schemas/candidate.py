@@ -10,6 +10,9 @@ class CandidateResponse(BaseModel):
     candidate_type: str
     payload: dict
     source_text: str | None
+    original_payload: dict | None = None
+    extraction_method: str | None = None
+    reviewed_at: datetime | None = None
     status: str
     review_comment: str | None
     created_at: datetime

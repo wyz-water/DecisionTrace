@@ -26,7 +26,10 @@ from app.routes.candidates import router as candidates_router
 from app.routes.chains import router as chains_router
 
 
+from app.migrations import migrate_sqlite
+
 Base.metadata.create_all(bind=engine)
+migrate_sqlite(engine)
 
 
 app = FastAPI(

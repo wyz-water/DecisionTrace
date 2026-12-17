@@ -39,6 +39,10 @@ class Candidate(Base):
         nullable=False
     )
 
+    original_payload = Column(Text, nullable=True)
+    extraction_method = Column(String(30), nullable=True)
+    reviewed_at = Column(UTCDateTime(), nullable=True)
+
     source_text = Column(
         Text,
         nullable=True

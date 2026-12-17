@@ -1,0 +1,6 @@
+The team previously recorded a decision to show every revision in the main table.
+That view became crowded when a decision had several alternatives.
+Oliver chose a compact summary of each chain because it leaves more space for the selected revision.
+We agreed to preserve all historical revisions in the detail view.
+A proposed automatic deletion policy was not accepted.
+The original records will be used during the acceptance test.

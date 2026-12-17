@@ -1,0 +1,36 @@
+PoC tooling verification — isolated copy of existing backend source
+Python 3.13.5
+Command: python -m unittest discover -s eval/real_pilot -p test_pilot.py -v
+Fixtures: temporary synthetic inputs; model API mocked; no human participants or external requests.
+Exit code: 0
+
+test_empty_data_rejected (test_pilot.HumanStudyTests.test_empty_data_rejected) ... ok
+test_gate_counts_exclude_pending_and_legacy_originals (test_pilot.HumanStudyTests.test_gate_counts_exclude_pending_and_legacy_originals) ... ok
+test_incomplete_pair_rejected (test_pilot.HumanStudyTests.test_incomplete_pair_rejected) ... ok
+test_minutes_and_report (test_pilot.HumanStudyTests.test_minutes_and_report) ... ok
+test_review_denominator_and_savings (test_pilot.HumanStudyTests.test_review_denominator_and_savings) ... ok
+test_adoption_threshold (test_pilot.PilotTests.test_adoption_threshold) ... ok
+test_agreement_both_negatives_and_fields (test_pilot.PilotTests.test_agreement_both_negatives_and_fields) ... ok
+test_duplicate_annotator_rejected (test_pilot.PilotTests.test_duplicate_annotator_rejected) ... ok
+test_failed_model_no_fallback (test_pilot.PilotTests.test_failed_model_no_fallback) ... ok
+test_freeze_hash_detects_edit (test_pilot.PilotTests.test_freeze_hash_detects_edit) ... ok
+test_invalid_span_rejected (test_pilot.PilotTests.test_invalid_span_rejected) ... ok
+test_low_agreement_blocks_freeze (test_pilot.PilotTests.test_low_agreement_blocks_freeze) ... ok
+test_missing_negative_label_rejected (test_pilot.PilotTests.test_missing_negative_label_rejected) ... ok
+test_model_requires_permission_flag (test_pilot.PilotTests.test_model_requires_permission_flag) ... ok
+test_model_response_filters_unverified_source_and_usage (test_pilot.PilotTests.test_model_response_filters_unverified_source_and_usage) ... ok
+test_modified_predictions_after_scoring_block_reveal (test_pilot.PilotTests.test_modified_predictions_after_scoring_block_reveal) ... ok
+test_prepare_real_rejects_unapproved_provenance (test_pilot.PilotTests.test_prepare_real_rejects_unapproved_provenance) ... ok
+test_rules_only_workflow (test_pilot.PilotTests.test_rules_only_workflow) ... ok
+test_separate_scorer_handoff (test_pilot.PilotTests.test_separate_scorer_handoff) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.053s
+
+OK
+
+Browser smoke test: Chromium via Playwright, HTML set_content (direct file URL blocked by sandbox policy).
+Exit code: 0
+PASS: manual bilingual labeling, progress, negative units, complete A export and backend validation
+PASS: independent role reset, restore and draft export
+PASS: GOLD comparison, per-unit adoption, export, no uncaught JavaScript errors
