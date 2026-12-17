@@ -1,0 +1,2090 @@
+{
+  "kind": "controlled",
+  "frozen_sha256": "c412f9c3597f950f7e33ed05df0204151816ccf03b44446d5af867dcd6e6756d",
+  "revealed_at": "2026-12-17T02:24:47.108375+00:00",
+  "agreement": {
+    "schema": "dt-pilot-agreement-v1",
+    "corpus_sha256": "8099707d22c7242799aa9023b412a92362e8f378dc875766bc3dda000620d8b6",
+    "annotation_a_sha256": "00567088cc2ea0df124a046a4b02f0977708c6cda2084f3962ee83bfad71c0d0",
+    "annotation_b_sha256": "c338c8888d238621e26c08475a85199b0dd48d9840300b81bae4af415602c44d",
+    "presence": {
+      "both": 30,
+      "neither": 69,
+      "only_a": 13,
+      "only_b": 8,
+      "n": 120,
+      "observed_agreement": 0.825,
+      "cohens_kappa": 0.6094234345939242
+    },
+    "field_agreement": {
+      "title": {
+        "agree": 10,
+        "matched_pairs": 30,
+        "agreement": 0.3333333333333333
+      },
+      "rationale": {
+        "agree": 23,
+        "matched_pairs": 30,
+        "agreement": 0.7666666666666667
+      },
+      "decided_by": {
+        "agree": 28,
+        "matched_pairs": 30,
+        "agreement": 0.9333333333333333
+      }
+    },
+    "unmatched_a_entities": 14,
+    "unmatched_b_entities": 8,
+    "disagreement_units": [
+      "D01-U02",
+      "D01-U03",
+      "D01-U05",
+      "D02-U01",
+      "D02-U03",
+      "D02-U05",
+      "D03-U03",
+      "D03-U05",
+      "D04-U03",
+      "D04-U05",
+      "D05-U01",
+      "D05-U03",
+      "D06-U02",
+      "D06-U03",
+      "D07-U03",
+      "D07-U06",
+      "D08-U03",
+      "D08-U04",
+      "D08-U05",
+      "D09-U01",
+      "D09-U03",
+      "D09-U05",
+      "D09-U06",
+      "D10-U01",
+      "D10-U03",
+      "D11-U03",
+      "D11-U04",
+      "D11-U06",
+      "D12-U03",
+      "D13-U03",
+      "D13-U05",
+      "D13-U06",
+      "D14-U01",
+      "D14-U04",
+      "D15-U03",
+      "D15-U04",
+      "D15-U06",
+      "D17-U01",
+      "D17-U03",
+      "D18-U03",
+      "D18-U06",
+      "D19-U03",
+      "D20-U02",
+      "D20-U04",
+      "D20-U06"
+    ],
+    "threshold_met": true,
+    "original_threshold_met": false,
+    "acceptance_policy": {
+      "policy_id": "controlled-adjudication-v2",
+      "revision_timing": "post_hoc_after_first_annotation_round",
+      "required_kappa": 0.6,
+      "required_field_agreement": {
+        "decided_by": 0.9
+      },
+      "descriptive_fields": [
+        "title",
+        "rationale"
+      ],
+      "original_criteria": {
+        "kappa": 0.6,
+        "fields": {
+          "title": 0.9,
+          "rationale": 0.9,
+          "decided_by": 0.9
+        }
+      },
+      "original_threshold_met": false,
+      "threshold_met": true,
+      "all_disagreement_reasons_required_at_freeze": true,
+      "rationale": "Normalized exact wording agreement for free-text titles and rationales does not establish semantic equivalence. Retain the original metrics and first-round failure; require human adjudication of every disagreement. This post-hoc rule is not a pre-specified validation success."
+    },
+    "method": "Binary fixed-unit Cohen kappa; simple field agreement on one-to-one aligned entities within the same unit, unmatched counts reported separately."
+  },
+  "scores": {
+    "llm": {
+      "total_discussions": 20,
+      "failed_discussions": 0,
+      "successful_discussions": 20,
+      "detection": {
+        "tp": 26,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.7878787878787878,
+        "recall": 1.0,
+        "f1": 0.8813559322033898
+      },
+      "fields": {
+        "title": {
+          "correct_nonempty": 13,
+          "gold_nonempty": 26,
+          "predicted_nonempty": 33,
+          "precision": 0.3939393939393939,
+          "recall": 0.5
+        },
+        "rationale": {
+          "correct_nonempty": 7,
+          "gold_nonempty": 11,
+          "predicted_nonempty": 16,
+          "precision": 0.4375,
+          "recall": 0.6363636363636364
+        },
+        "decided_by": {
+          "correct_nonempty": 8,
+          "gold_nonempty": 8,
+          "predicted_nonempty": 9,
+          "precision": 0.8888888888888888,
+          "recall": 1.0
+        }
+      },
+      "taxonomy": {
+        "wrong_field:title": 13,
+        "wrong_field:rationale": 9,
+        "false_positive": 7
+      },
+      "exact_source_matches": 26,
+      "grounded_predictions": 33,
+      "per_discussion": [
+        {
+          "discussion_id": "D01",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D02",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D03",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 2,
+            "false_negatives": 0,
+            "precision": 0.333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "taxonomy": {
+              "wrong_field:rationale": 1,
+              "false_positive": 2
+            },
+            "field_errors": {
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 3,
+                "precision": 0.333,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 3
+          }
+        },
+        {
+          "discussion_id": "D04",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D05",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 3,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "taxonomy": {
+              "false_positive": 3
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 3,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 3
+          }
+        },
+        {
+          "discussion_id": "D06",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "matched_accuracy": 0.5
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.5
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D07",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D08",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D09",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 2,
+                "gold_nonempty": 3,
+                "predicted_nonempty": 3,
+                "precision": 0.667,
+                "recall": 0.667,
+                "matched_accuracy": 0.667
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.667
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 3,
+            "grounded_predictions": 3
+          }
+        },
+        {
+          "discussion_id": "D10",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D11",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "matched_accuracy": 0.5
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D12",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.667,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "false_positive": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D13",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D14",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "taxonomy": {
+              "false_positive": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D15",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 2
+            },
+            "field_errors": {
+              "wrong_field:title": 2
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D16",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D17",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "matched_accuracy": 0.5
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D18",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 2,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D19",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "matched_accuracy": 0.5
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 2,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D20",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 1,
+            "grounded_predictions": 1
+          }
+        }
+      ]
+    },
+    "rules": {
+      "total_discussions": 20,
+      "failed_discussions": 0,
+      "successful_discussions": 20,
+      "detection": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "fields": {
+        "title": {
+          "correct_nonempty": 11,
+          "gold_nonempty": 26,
+          "predicted_nonempty": 13,
+          "precision": 0.8461538461538461,
+          "recall": 0.4230769230769231
+        },
+        "rationale": {
+          "correct_nonempty": 8,
+          "gold_nonempty": 11,
+          "predicted_nonempty": 9,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273
+        },
+        "decided_by": {
+          "correct_nonempty": 8,
+          "gold_nonempty": 8,
+          "predicted_nonempty": 10,
+          "precision": 0.8,
+          "recall": 1.0
+        }
+      },
+      "taxonomy": {
+        "wrong_field:title": 2,
+        "wrong_field:decided_by": 2,
+        "wrong_field:rationale": 1,
+        "missed_entity": 13
+      },
+      "exact_source_matches": 0,
+      "grounded_predictions": 13,
+      "per_discussion": [
+        {
+          "discussion_id": "D01",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "wrong_field:decided_by": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1,
+              "wrong_field:decided_by": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D02",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:rationale": 1
+            },
+            "field_errors": {
+              "wrong_field:rationale": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D03",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D04",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D05",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D06",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667,
+            "taxonomy": {
+              "wrong_field:title": 1,
+              "missed_entity": 1
+            },
+            "field_errors": {
+              "wrong_field:title": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "matched_accuracy": 0.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D07",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D08",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D09",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.667,
+            "f1": 0.8,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 2,
+                "gold_nonempty": 3,
+                "predicted_nonempty": 2,
+                "precision": 1.0,
+                "recall": 0.667,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D10",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D11",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D12",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D13",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D14",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D15",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D16",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {
+              "wrong_field:decided_by": 1
+            },
+            "field_errors": {
+              "wrong_field:decided_by": 1
+            },
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 1,
+                "precision": 0.0,
+                "recall": null,
+                "matched_accuracy": 0.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D17",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "taxonomy": {},
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 2,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 2
+          }
+        },
+        {
+          "discussion_id": "D18",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 2
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        },
+        {
+          "discussion_id": "D19",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 2,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "matched_accuracy": 1.0
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": 1.0
+              },
+              "decided_by": {
+                "correct_nonempty": 1,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "matched_accuracy": 1.0
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 1
+          }
+        },
+        {
+          "discussion_id": "D20",
+          "status": "OK",
+          "score": {
+            "entity_type": "DECISION",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "taxonomy": {
+              "missed_entity": 1
+            },
+            "field_errors": {},
+            "field_metrics": {
+              "title": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 1,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": 0.0,
+                "matched_accuracy": null
+              },
+              "rationale": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              },
+              "decided_by": {
+                "correct_nonempty": 0,
+                "gold_nonempty": 0,
+                "predicted_nonempty": 0,
+                "precision": null,
+                "recall": null,
+                "matched_accuracy": null
+              }
+            },
+            "exact_source_matches": 0,
+            "grounded_predictions": 0
+          }
+        }
+      ]
+    }
+  },
+  "operations": {
+    "llm": {
+      "calls_attempted": 20,
+      "successes": 20,
+      "failures": 0,
+      "mean_successful_elapsed_ms": 1110.8412400033558,
+      "usage_reported_rows": 20,
+      "reported_token_usage": {
+        "prompt_tokens": 3999,
+        "completion_tokens": 2451,
+        "total_tokens": 6450,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3999
+      },
+      "filtered_candidates": 0,
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "monetary_cost": null
+    },
+    "rules": {
+      "calls_attempted": 0,
+      "successes": 20,
+      "failures": 0,
+      "mean_successful_elapsed_ms": 0.09150000405497849,
+      "usage_reported_rows": 0,
+      "reported_token_usage": {},
+      "filtered_candidates": 0,
+      "actual_models": [],
+      "monetary_cost": null
+    }
+  },
+  "adoption": {
+    "decision": "RETAIN_RULES",
+    "reasons": [
+      "title precision decreased.",
+      "title precision below 80% target.",
+      "title recall below 80% target."
+    ],
+    "limitation": "The call-count cap is not a monetary budget. Adoption still requires privacy, operational and human review."
+  },
+  "blind_interpretation": "Pipeline X achieves 78.79% detection precision, 100% recall and 88.14% F1, whereas Pipeline Y achieves 100% precision, 50% recall and 66.67% F1. Pipeline X eliminates missed decisions but introduces seven false positives. Its title precision is substantially lower. Neither pipeline satisfies all predefined field-quality targets. Exact-match title scoring may penalize semantically equivalent wording. The results suggest a precision-recall trade-off and support retaining human verification. The experiment organizer performed the scoring and had prior knowledge of the standalone rules results; therefore, the comparison is not fully independently blinded.",
+  "run_id": "R01"
+}

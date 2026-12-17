@@ -1,0 +1,6 @@
+The classroom network may be unreliable during the presentation.
+An external model would require a network connection.
+For the demonstration, the team opted for the local rule-based pipeline.
+The group did not decide to remove the optional model integration.
+Chloe will rehearse the import flow without a network connection.
+The deployed version is a separate question.

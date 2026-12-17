@@ -3,13 +3,13 @@ import { useI18n } from "../i18n";
 import { personColor } from "../personColors";
 import StatusBadge from "./StatusBadge.jsx";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 // The classic plan-view layout: one column per topological depth.
-const NODE_W = 170;
-const NODE_H = 64;
-const LAYER_GAP = 240;
-const ROW_GAP = 100;
+const NODE_W = 210;
+const NODE_H = 84;
+const LAYER_GAP = 280;
+const ROW_GAP = 118;
 const PAD = 30;
 
 const STATUS_COLORS = {
@@ -50,7 +50,7 @@ function computeLayout(graph) {
 
   const layers = {};
   for (const task of tasks) {
-    (layers[layer[task.id]] ??= []).push(task);
+    (layers[layer[task.id] ?? 0] ??= []).push(task);
   }
 
   const positions = {};
@@ -83,7 +83,16 @@ function computeLayout(graph) {
  * checks (cycles, blockers, ordering violations) in between.
  * Students operate it; the supervisor sees the same board read-only.
  */
-export default function ExecutionBoard({
+export default function ExecutionBoard(props) {
+  return (
+    <ExecutionBoardContent
+      key={`${props.chainId}:${props.decisionId ?? "all"}`}
+      {...props}
+    />
+  );
+}
+
+function ExecutionBoardContent({
   chainId,
   decisionId = null,
   readOnly = false,
@@ -93,11 +102,43 @@ export default function ExecutionBoard({
 
   const [execution, setExecution] = useState(null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(Boolean(chainId));
   const [editingId, setEditingId] = useState(null);
   const [newStatus, setNewStatus] = useState("");
   const [owner, setOwner] = useState("");
   const [description, setDescription] = useState("");
+  const [predecessor, setPredecessor] = useState("");
+  const [successor, setSuccessor] = useState("");
+
+  async function changeDependency(remove = false, from = predecessor, to = successor) {
+    if (!from || !to) return;
+    setBusy(true);
+    setError("");
+    try {
+      const url = `${API_URL}/chains/${chainId}/dependencies`;
+      const response = await fetch(remove ? `${url}/${from}/${to}` : url, {
+        method: remove ? "DELETE" : "POST",
+        headers: { "Content-Type": "application/json" },
+        ...(remove ? {} : {body: JSON.stringify({
+          project_id: execution.project_id,
+          predecessor_commitment_id: Number(from),
+          successor_commitment_id: Number(to),
+          dependency_type: "BLOCKS",
+        })}),
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(typeof data.detail === "string" ? data.detail : t("execution.loadFailed"));
+      }
+      setPredecessor("");
+      setSuccessor("");
+      await reload();
+    } catch (err) {
+      setError(err.message || t("execution.loadFailed"));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function reload() {
     setBusy(true);
@@ -123,11 +164,30 @@ export default function ExecutionBoard({
   }
 
   useEffect(() => {
-    if (chainId) {
-      reload();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chainId, decisionId]);
+    if (!chainId) return;
+    const controller = new AbortController();
+    const url = `${API_URL}/chains/${chainId}/execution${
+      decisionId != null ? `?decision_id=${decisionId}` : ""
+    }`;
+    fetch(url, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(t("execution.loadFailed"));
+        return response.json();
+      })
+      .then(data => {
+        if (!controller.signal.aborted) {
+          setExecution(data);
+          setError("");
+        }
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) setError(te(err.message) || t("execution.loadFailed"));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setBusy(false);
+      });
+    return () => controller.abort();
+  }, [chainId, decisionId, t, te]);
 
   async function addTask() {
     if (!owner.trim() || !description.trim()) {
@@ -216,7 +276,7 @@ export default function ExecutionBoard({
   if (!execution) {
     return (
       <p className="muted" role="status">
-        {t("common.loading")}
+        {error ? te(error) : t("common.loading")}
       </p>
     );
   }
@@ -380,6 +440,40 @@ export default function ExecutionBoard({
         <div className="decision-subheading">
           <span>{t("execute.sectionGraph")}</span>
         </div>
+        {!readOnly && (
+          <div className="dependency-editor">
+            <h3>{t("execution.dependenciesTitle")}</h3>
+            <div className="execution-add">
+              <select aria-label={t("execution.predecessor")} value={predecessor}
+                onChange={e => setPredecessor(e.target.value)}>
+                <option value="">{t("execution.predecessor")}</option>
+                {ordered.map(task => <option key={task.id} value={task.id}
+                  disabled={String(task.id) === successor}>{task.owner}: {task.description}</option>)}
+              </select>
+              <select aria-label={t("execution.successor")} value={successor}
+                onChange={e => setSuccessor(e.target.value)}>
+                <option value="">{t("execution.successor")}</option>
+                {ordered.map(task => <option key={task.id} value={task.id}
+                  disabled={String(task.id) === predecessor}>{task.owner}: {task.description}</option>)}
+              </select>
+              <button type="button" className="primary-button"
+                disabled={busy || !predecessor || !successor || predecessor === successor}
+                onClick={() => changeDependency()}>{t("execution.addDependency")}</button>
+            </div>
+            {execution.edges.map(edge => {
+              const from = ordered.find(task => task.id === edge.predecessor_commitment_id);
+              const to = ordered.find(task => task.id === edge.successor_commitment_id);
+              return <div className="dependency-editor-row"
+                key={`${edge.predecessor_commitment_id}-${edge.successor_commitment_id}`}>
+                <span>{from?.description ?? edge.predecessor_commitment_id} → {to?.description ?? edge.successor_commitment_id}</span>
+                <button type="button" className="secondary-button" disabled={busy}
+                  onClick={() => changeDependency(true, edge.predecessor_commitment_id, edge.successor_commitment_id)}>
+                  {t("execution.removeDependency")}
+                </button>
+              </div>;
+            })}
+          </div>
+        )}
 
         {layout && (
         <div className="graph-wrap">
@@ -451,7 +545,7 @@ export default function ExecutionBoard({
                   />
                   <text
                     x={pos.x - NODE_W / 2 + 14}
-                    y={pos.y - 5}
+                    y={pos.y - 17}
                     fontSize={13}
                     fontWeight={700}
                     fill="#172033"
@@ -460,7 +554,7 @@ export default function ExecutionBoard({
                   </text>
                   <text
                     x={pos.x - NODE_W / 2 + 14}
-                    y={pos.y + 15}
+                    y={pos.y + 3}
                     fontSize={11.5}
                     fill={colors.text}
                   >
@@ -468,8 +562,22 @@ export default function ExecutionBoard({
                     {t(
                       `status.${task.status}`,
                       {},
-                      task.status.replace("_", " ")
+                      task.status.replaceAll("_", " ")
                     )}
+                  </text>
+                  <text
+                    x={pos.x - NODE_W / 2 + 14}
+                    y={pos.y + 23}
+                    fontSize={11.5}
+                    fill="#344054"
+                  >
+                    {t("execution.graphReadiness", {
+                      state: t(
+                        `execution.readiness.${task.state}`,
+                        {},
+                        t("execution.readiness.unknown")
+                      ),
+                    })}
                   </text>
                 </g>
               );

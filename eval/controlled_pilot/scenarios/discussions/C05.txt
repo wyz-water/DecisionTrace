@@ -1,0 +1,6 @@
+Several members have asked for notifications when a decision changes.
+I would prefer an email whenever a new candidate is created.
+If the supervisor approves the change, we could add a daily digest.
+No agreement was reached today on email or in-app notifications.
+Liam will check whether the university provides an email service.
+The group will return to this issue next week.

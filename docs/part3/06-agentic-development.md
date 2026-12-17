@@ -1,0 +1,24 @@
+# Agentic development reflection
+
+This revision was produced through an AI-assisted repository review and implementation session. The team must review and accept the changes before attributing them as team-authored work.
+
+## Actual workflow in this revision
+
+| Iteration | Design issue / constraint | AI-assisted change | Verification actually performed |
+|---|---|---|---|
+| 1 | Submission and approval lock were not consistently enforced | Add route guards, default to approved node | Original 40 tests passed; targeted HTTP tests passed |
+| 2 | Dynamic task edges were absent from normal workflow | Add create/delete API and bilingual graph editor | HTTP tests verify readiness, duplicate, cycle and scope; frontend build pending |
+| 3 | Chinese negative and rationale errors; weak source checks | Refine patterns, explicit extraction mode and grounded LLM candidate normalization | Existing extraction tests and added negative/causal/grounding cases |
+| 4 | Original proposal was overwritten | Add nullable provenance columns and migration; link confirmed decision | Candidate edit/confirm/re-extract HTTP test; clean seed run |
+| 5 | Detection scores conflated with fields; kappa omitted negative units | Add field metrics and fixed-unit presence kappa; runner | Unit tests and two 20-fixture runs |
+| 6 | Submission evidence missing | Add nine Part III artifacts, experiment templates and known limitations | Review against assignment checklist |
+
+The actual AI-generated changes were checked by executing automated tests and offline experiments. No human team review is represented as completed. No independent LLM or participant experiment was performed. Automated test success does not establish correctness of all behaviors, particularly concurrent writes and frontend interaction.
+
+## What worked and what did not
+
+The existing graph and API design made targeted refinement more effective than a wholesale rewrite. Automated tests rapidly exposed regressions and supplied repeatable evidence. The synthetic comparison exposed unresolved decision-maker precision. Offline dependency availability blocked frontend build verification. The AI cannot reconstruct missing real experiment data, individual contributions or classroom feedback.
+
+## Suggested future harness
+
+For each task: record requirement and expected invariant, isolate the change, inspect the diff, run `python -m unittest discover -s tests -v`, run frontend build/lint, replay the frozen corpus, and require team review before merge. Preserve failing tests and raw output; never replace a failed experiment with fabricated success. A full automated CI agent or autonomous harness was not implemented.

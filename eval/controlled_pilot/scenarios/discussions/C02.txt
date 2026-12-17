@@ -1,0 +1,6 @@
+The current classroom prototype is running only on the development machine.
+Someone proposed a shared password for the entire class.
+Rina chose individual accounts for the production design because actions need to be attributed to a person.
+The team has not settled on a password recovery mechanism.
+Leo will sketch the registration flow.
+An identity provider is still an alternative under consideration.

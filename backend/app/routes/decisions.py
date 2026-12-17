@@ -127,6 +127,17 @@ def update_decision(
             detail="Decision not found"
         )
 
+    # Protect every version of a settled chain, not just the selected node.
+    if decision.teacher_status == "APPROVED" or (
+        decision.chain_id is not None and db.query(Decision).filter(
+            Decision.chain_id == decision.chain_id,
+            Decision.teacher_status == "APPROVED",
+        ).first() is not None
+    ):
+        raise HTTPException(400, "Approved decision chains are locked")
+    if update.title is not None and not update.title.strip():
+        raise HTTPException(400, "Decision title cannot be empty")
+
     old_title = decision.title
     old_rationale = decision.rationale
     old_status = decision.status

@@ -21,7 +21,7 @@ dominant category (architecture §10).
 """
 
 ENTITY_FIELDS = {
-    "DECISION": ("title", "rationale"),
+    "DECISION": ("title", "rationale", "decided_by"),
     "COMMITMENT": (
         "owner", "description", "due_date", "decision_title",
     ),
@@ -170,9 +170,24 @@ def score_type(gold_entities, predicted_entities, entity_type,
     )
 
     f1 = None
+    if precision is not None and recall is not None:
+        f1 = round(2 * precision * recall / (precision + recall), 3) if precision + recall else 0.0
 
-    if precision is not None and recall is not None and precision + recall:
-        f1 = round(2 * precision * recall / (precision + recall), 3)
+    # Entity detection and field correctness are distinct quantities.
+    fields = ENTITY_FIELDS.get(entity_type, ())
+    field_metrics = {}
+    for field in fields:
+        gold_count = sum(bool(_norm(e.get("fields", {}).get(field))) for e in gold_entities if e.get("type") == entity_type)
+        pred_count = sum(bool(_norm(e.get("fields", {}).get(field))) for e in predicted_entities if e.get("type") == entity_type)
+        correct = sum(bool(_norm(g.get("fields", {}).get(field))) and _norm(g.get("fields", {}).get(field)) == _norm(p.get("fields", {}).get(field)) for g, p in matches)
+        field_metrics[field] = {
+            "correct_nonempty": correct, "gold_nonempty": gold_count, "predicted_nonempty": pred_count,
+            "precision": round(correct / pred_count, 3) if pred_count else None,
+            "recall": round(correct / gold_count, 3) if gold_count else None,
+            "matched_accuracy": round((true_positives - field_errors.get(f"wrong_field:{field}", 0)) / true_positives, 3) if true_positives else None,
+        }
+    source_exact = sum(bool(_norm(g.get("span"))) and _norm(g.get("span")) == _norm(p.get("span")) for g, p in matches)
+    source_grounded = sum(bool(_norm(p.get("span"))) and _norm(p.get("span")) in text for p in predicted_entities if p.get("type") == entity_type) if discussion_text is not None else None
 
     return {
         "entity_type": entity_type,
@@ -184,6 +199,9 @@ def score_type(gold_entities, predicted_entities, entity_type,
         "f1": f1,
         "taxonomy": taxonomy,
         "field_errors": field_errors,
+        "field_metrics": field_metrics,
+        "exact_source_matches": source_exact,
+        "grounded_predictions": source_grounded,
     }
 
 
@@ -334,9 +352,37 @@ def verification_rates(candidates):
     confirmed = sum(1 for c in candidates if c.get("status") == "CONFIRMED")
     rejected = sum(1 for c in candidates if c.get("status") == "REJECTED")
 
+    comparable = [c for c in candidates if c.get("status") == "CONFIRMED"
+                  and isinstance(c.get("original_payload"), dict)
+                  and isinstance(c.get("payload"), dict)]
+    edited = sum(c["original_payload"] != c["payload"] for c in comparable)
     return {
         "total": total,
         "confirmed_rate": round(confirmed / total, 3),
         "rejected_rate": round(rejected / total, 3),
-        "edit_rate": None,  # payload diff, measured in the pilot
+        "edit_rate": round(edited / len(comparable), 3) if comparable else None,
+        "edit_rate_denominator": len(comparable),
     }
+
+
+def fixed_unit_agreement(labels_a, labels_b):
+    """Binary Cohen's kappa over a pre-segmented common annotation universe.
+
+    Input maps must contain the same unit IDs (including negative units).
+    Undefined kappa for constant labels is None, with raw agreement reported.
+    """
+    if set(labels_a) != set(labels_b) or not labels_a:
+        raise ValueError("Annotators must label the same nonempty fixed units")
+    if any(value not in (0, 1) for value in list(labels_a.values()) + list(labels_b.values())):
+        raise ValueError("Unit labels must be binary")
+    both = sum(labels_a[k] == labels_b[k] == 1 for k in labels_a)
+    neither = sum(labels_a[k] == labels_b[k] == 0 for k in labels_a)
+    only_a = sum(labels_a[k] == 1 and labels_b[k] == 0 for k in labels_a)
+    only_b = sum(labels_a[k] == 0 and labels_b[k] == 1 for k in labels_a)
+    n = len(labels_a)
+    observed = (both + neither) / n
+    p_a, p_b = (both + only_a) / n, (both + only_b) / n
+    expected = p_a * p_b + (1 - p_a) * (1 - p_b)
+    return {"both": both, "neither": neither, "only_a": only_a, "only_b": only_b,
+            "n": n, "observed_agreement": observed,
+            "cohens_kappa": (observed - expected) / (1 - expected) if expected != 1 else None}

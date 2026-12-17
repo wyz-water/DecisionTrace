@@ -30,9 +30,11 @@ from app.schemas.execution import (
 from app.services.graph import (
     analyze_node_states,
     detect_cycles,
+    find_cycle_with_edge,
     topological_order,
 )
 from app.schemas.decision import DecisionResponse
+from app.schemas.dependency import DependencyCreate, DependencyResponse
 
 router = APIRouter(
     prefix="/chains",
@@ -356,6 +358,8 @@ def teacher_action(
         )
 
     if status is not None:
+        if chain.submitted_at is None:
+            raise HTTPException(status_code=400, detail="Submit the chain before giving a verdict")
         if status not in TEACHER_STATUSES:
             raise HTTPException(
                 status_code=400,
@@ -392,6 +396,7 @@ def teacher_action(
             )
 
         target.teacher_status = status
+        target.verdict_at = datetime.now(timezone.utc)
 
         # Approval is a selection: at most one node of a chain is the
         # approved one. Choosing a node overrules the chain's other
@@ -407,6 +412,7 @@ def teacher_action(
                 ),
             ).all():
                 node.teacher_status = "REJECTED"
+                node.verdict_at = target.verdict_at
 
     if note is not None:
         annotation_decision_id = None
@@ -472,13 +478,11 @@ def add_chain_task(
     decision_id = request.decision_id
 
     if decision_id is None:
-        latest_node = (
-            db.query(Decision)
-            .filter(Decision.chain_id == chain.id)
-            .order_by(Decision.created_at.desc(), Decision.id.desc())
-            .first()
-        )
-        decision_id = latest_node.id if latest_node else None
+        approved_node = db.query(Decision).filter(
+            Decision.chain_id == chain.id,
+            Decision.teacher_status == "APPROVED",
+        ).first()
+        decision_id = approved_node.id if approved_node else None
     else:
         node = db.query(Decision).filter(
             Decision.id == decision_id,
@@ -572,6 +576,9 @@ def get_chain_execution(
     )
 
     if decision_id is not None:
+        decision = db.get(Decision, decision_id)
+        if not decision or decision.chain_id != chain.id:
+            raise HTTPException(400, "Decision does not belong to this chain")
         tasks = tasks.filter(Commitment.decision_id == decision_id)
 
     tasks = tasks.all()
@@ -646,6 +653,7 @@ def get_chain_execution(
 
     return {
         "chain_id": chain.id,
+        "project_id": chain.project_id,
         "teacher_status": _derived_chain_status(db, chain),
         "has_cycles": has_cycles,
         "tasks": task_views,
@@ -659,3 +667,70 @@ def get_chain_execution(
         ],
         "checks": checks,
     }
+
+
+@router.post("/{chain_id}/dependencies", response_model=DependencyResponse, status_code=201)
+def add_dependency(chain_id: int, request: DependencyCreate, db: Session = Depends(get_db)):
+    """Add a directed blocking edge within one approved decision's task graph."""
+    chain = db.get(Chain, chain_id)
+    if chain is None:
+        raise HTTPException(404, "Chain not found")
+    if request.project_id != chain.project_id:
+        raise HTTPException(400, "Dependency project does not match chain")
+    if request.dependency_type != "BLOCKS":
+        raise HTTPException(400, "Only BLOCKS dependencies are supported")
+    predecessor = db.get(Commitment, request.predecessor_commitment_id)
+    successor = db.get(Commitment, request.successor_commitment_id)
+    if not predecessor or not successor:
+        raise HTTPException(404, "Task not found")
+    if any(t.chain_id != chain_id or t.project_id != chain.project_id for t in (predecessor, successor)):
+        raise HTTPException(400, "Both tasks must belong to this chain and project")
+    if predecessor.decision_id is None or predecessor.decision_id != successor.decision_id:
+        raise HTTPException(400, "Both tasks must belong to the same approved decision")
+    decision = db.get(Decision, predecessor.decision_id)
+    if not decision or decision.teacher_status != "APPROVED":
+        raise HTTPException(400, "Dependencies require an approved decision")
+    ids = {row.id for row in db.query(Commitment).filter(
+        Commitment.chain_id == chain_id, Commitment.decision_id == decision.id
+    ).all()}
+    edges = db.query(Dependency).filter(
+        Dependency.project_id == chain.project_id,
+        Dependency.predecessor_commitment_id.in_(ids),
+        Dependency.successor_commitment_id.in_(ids),
+    ).all()
+    if any(e.predecessor_commitment_id == predecessor.id and
+           e.successor_commitment_id == successor.id for e in edges):
+        raise HTTPException(409, "Dependency already exists")
+    if find_cycle_with_edge(edges, predecessor.id, successor.id):
+        raise HTTPException(409, "Dependency would create a cycle")
+    edge = Dependency(project_id=chain.project_id,
+                      predecessor_commitment_id=predecessor.id,
+                      successor_commitment_id=successor.id,
+                      dependency_type="BLOCKS")
+    db.add(edge)
+    db.commit()
+    db.refresh(edge)
+    return edge
+
+
+@router.delete("/{chain_id}/dependencies/{predecessor_id}/{successor_id}")
+def delete_dependency(chain_id: int, predecessor_id: int, successor_id: int,
+                      db: Session = Depends(get_db)):
+    """Remove a blocking edge; task and decision history remain untouched."""
+    chain = db.get(Chain, chain_id)
+    if chain is None:
+        raise HTTPException(404, "Chain not found")
+    tasks = [db.get(Commitment, task_id) for task_id in (predecessor_id, successor_id)]
+    if any(t is None or t.chain_id != chain_id or t.project_id != chain.project_id for t in tasks):
+        raise HTTPException(404, "Tasks not found in this chain")
+    edges = db.query(Dependency).filter(
+        Dependency.project_id == chain.project_id,
+        Dependency.predecessor_commitment_id == predecessor_id,
+        Dependency.successor_commitment_id == successor_id,
+    ).all()
+    if not edges:
+        raise HTTPException(404, "Dependency not found")
+    for edge in edges:
+        db.delete(edge)
+    db.commit()
+    return {"deleted": len(edges)}

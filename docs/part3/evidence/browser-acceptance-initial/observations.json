@@ -1,0 +1,298 @@
+{
+  "run": "PartIII-Acceptance-20261217-110237",
+  "status": "failed",
+  "meta": {
+    "run": "PartIII-Acceptance-20261217-110237",
+    "started_at": "2026-12-17T11:02:37",
+    "frontend": "http://localhost:5173",
+    "backend": "http://127.0.0.1:8000",
+    "source_file": "D:\\DecisionTrace\\eval\\controlled_pilot\\scenarios\\discussions\\C02.txt",
+    "project_name": "Part III Acceptance Test",
+    "project_description": "End-to-end workflow validation",
+    "commit": "4e2e7c64b3af565b19e1ff204977045b3af411fd",
+    "browser": "Chrome/159.0.8154.58",
+    "project_id": 8,
+    "discussion_id": 71,
+    "candidate_id": 26,
+    "notice_after_import": "intake.importedCreated.other",
+    "decision_id": 17,
+    "repeat_notice": "没有新候选——讨论 #71 的该候选已存在",
+    "chain_id": 10,
+    "draft_verdict_attempt": {
+      "status": 400,
+      "body": {
+        "detail": "Submit the chain before giving a verdict"
+      }
+    },
+    "revision_id": 18,
+    "submitted_timestamps": [
+      "2026-12-17T03:02:42.525709Z",
+      "2026-12-17T03:02:43.538162Z"
+    ],
+    "lock_attempts": {
+      "chosen_node_patch": {
+        "status": 400,
+        "body": {
+          "detail": "Approved decision chains are locked"
+        }
+      },
+      "historical_node_patch": {
+        "status": 400,
+        "body": {
+          "detail": "Approved decision chains are locked"
+        }
+      },
+      "append_node": {
+        "status": 400,
+        "body": {
+          "detail": "The chain's decision is approved and in execution — no further decisions can be added"
+        }
+      }
+    },
+    "task_ids": {
+      "A": 11,
+      "B": 12,
+      "C": 13
+    },
+    "localization": {
+      "zh_machine_keys": [
+        "candidates.field.title",
+        "candidates.field.rationale",
+        "candidates.field.decidedBy"
+      ],
+      "en_machine_keys": [
+        "candidates.field.title",
+        "candidates.field.rationale",
+        "candidates.field.decidedBy"
+      ],
+      "zh_raw_status_CONFIRMED": true,
+      "import_notice_observed": "intake.importedCreated.other",
+      "cycle_error_observed_in_zh": "Dependency would create a cycle",
+      "en_after_reload_data_visible": true,
+      "zh_after_reload_data_visible": true
+    },
+    "finished_at": "2026-12-17T11:04:11"
+  },
+  "formal_rows": [
+    {
+      "id": "L01",
+      "name": "讨论导入、候选提取与人工确认",
+      "status": "PASS",
+      "actual": "页面实际上传 C02.txt，自动抽取 1 条决策候选；标题、理由、决策者 Rina、原文及来源讨论均正确。没有错误的额外候选，因此无需拒绝。确认后恰好生成 1 条正式决策，来源候选/讨论指针正确。",
+      "evidence": [
+        "01-candidate-review-zh.png",
+        "02-candidate-confirmed-zh.png",
+        "03-confirmed-decision-record-zh.png"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "重复提取不产生重复候选",
+      "status": "PASS",
+      "actual": "再次点击 C02 的“抽取候选”，页面提示“没有新候选——讨论 #71 的该候选已存在”；候选总数仍为 1，正式决策仍为 1。",
+      "evidence": [
+        "04-repeat-extraction-no-duplicate-zh.png"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "决策链追加版本、草稿审批拦截与再次提交",
+      "status": "PASS",
+      "actual": "新建链初为草稿。尚未提交时调用导师判定接口被拒（HTTP 400: Submit the chain before giving a verdict），节点无判定。先提交第 1 个节点后，再追加第 2 个模拟修订版本并由 Leo 提交；再次提交后同一链包含 2 个版本、状态 PENDING，提交时间已更新。",
+      "evidence": [
+        "05-chain-two-submitted-nodes-zh.png"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "提交后由导师认可较早节点并施加批注",
+      "status": "PASS",
+      "actual": "在导师看板找到本项目的待审链；给第一个节点填写批注“Individual accounts provide better accountability and traceability.”并点击认可。较早节点 17 为 APPROVED，第二个已提交节点 18 自动为 REJECTED，两节点均记录 verdict_at，批注保存到被认可节点，整链为 APPROVED。",
+      "evidence": [
+        "06-teacher-review-first-node-with-note-zh.png",
+        "07-chain-approved-and-locked-zh.png"
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "审批后决策链锁定且历史节点不可修改",
+      "status": "PASS",
+      "actual": "学生端获批链隐藏追加表单并显示锁定提示。尝试修改被认可节点返回 HTTP 400，修改被拒绝的历史节点返回 HTTP 400，追加新节点返回 HTTP 400；重新读取链仍仅有原 2 个节点，标题和值均未改变。",
+      "evidence": [
+        "07-chain-approved-and-locked-zh.png"
+      ]
+    },
+    {
+      "id": "G01",
+      "name": "三个任务归属已认可节点",
+      "status": "PASS",
+      "actual": "在“划分任务承诺”创建 A/Rina/Design account data model、B/Leo/Implement login functionality、C/Sam/Test account authentication。已认可节点 17 的执行看板含全部 3 个 OPEN 任务；被否定节点 18 的看板为 0 个任务，证明任务归属正确。",
+      "evidence": [
+        "08-three-tasks-created-zh.png"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "A→B→C 拓扑排序与等待状态",
+      "status": "PASS",
+      "actual": "页面添加 A→B、B→C；API 返回 2 条 BLOCKS 边且无环，拓扑位置 A=0/B=1/C=2。任务页显示 A“无阻塞”(READY)、B“等待 Rina”(WAITING)、C“等待 Leo”(WAITING)。显示说明：SVG 节点内显示的是生命周期状态 OPEN（Rina `#11 · OPEN`、Leo `#12 · OPEN`、Sam `#13 · OPEN`），不是参考示意图中的 READY/WAITING 文案；计算结果本身正确并显示在任务列表。",
+      "evidence": [
+        "09-initial-topological-graph-zh.png",
+        "10-initial-task-readiness-zh.png"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "循环、重复与自环依赖均被拒绝",
+      "status": "PASS",
+      "actual": "拓扑图页面尝试 C→A 时提示“Dependency would create a cycle”；API 重复 A→B 返回 HTTP 409（Dependency already exists），自环 A→A 返回 HTTP 409（Dependency would create a cycle）。原图仍只有 A→B、B→C，has_cycles=false。",
+      "evidence": [
+        "11-cycle-dependency-rejected-zh.png"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "完成任务 A 后状态正确联动",
+      "status": "PASS",
+      "actual": "任务页将 A/Design account data model 更新为 COMPLETED。API 计算 A.state=DONE；B.state=READY 且 waiting_on=[]；C.state=WAITING 且 waiting_on=['Leo']。任务页同步显示 A 已完成、B 无阻塞、C 等待 Leo；拓扑图节点更新为 ['Rina #11 · COMPLETED', 'Leo #12 · OPEN', 'Sam #13 · OPEN']，仍保持 A→B→C 两条边。",
+      "evidence": [
+        "12-task-readiness-after-A-completed-zh.png",
+        "13-graph-after-A-completed-zh.png"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "移除 B→C 后 C 正确变为就绪",
+      "status": "PASS",
+      "actual": "在拓扑图页面点击 B→C 对应的“移除”。执行图 API 仅保留 A→B；状态为 A=DONE、B=READY、C=READY 且 C.waiting_on=[]。SVG 连线由 2 条变 1 条，任务页 B、C 均显示“无阻塞”。",
+      "evidence": [
+        "14-graph-after-removing-B-to-C-zh.png",
+        "15-task-readiness-after-removing-B-to-C-zh.png"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "导师进度看板、只读性与项目切换隔离",
+      "status": "PASS",
+      "actual": "导师端“进行中的决策”选择本项目的获批节点后，看板同步显示 Rina/Leo/Sam 三任务、A 已完成、B/C 无阻塞以及仅保留的 A→B 连线；看板无“变更状态/添加任务/添加依赖/移除”等编辑控件。切到既有项目“DecisionTrace Development”后看不到本验收项目的决策链或任务；切回后 3 个任务及完成状态完整保留。",
+      "evidence": [
+        "16-teacher-progress-synchronized-readonly-zh.png",
+        "17-other-project-records-isolated-zh.png",
+        "18-returned-project-data-intact-zh.png"
+      ]
+    },
+    {
+      "id": "U01",
+      "name": "中英文切换、刷新与数据持久化",
+      "status": "FAIL",
+      "actual": "语言切换和刷新后的数据持久化正常，但界面文案未全部正确渲染：中文候选卡片仍原样显示 ['candidates.field.title', 'candidates.field.rationale', 'candidates.field.decidedBy']，状态标签显示原始值 CONFIRMED；英文候选卡片也显示 ['candidates.field.title', 'candidates.field.rationale', 'candidates.field.decidedBy']。此外，文件导入后的提示为“intake.importedCreated.other”，中文模式下循环依赖错误显示英文“Dependency would create a cycle”。",
+      "evidence": [
+        "19-localization-zh-reviewed-candidate.png",
+        "20-localization-en-reviewed-candidate.png",
+        "21-after-refresh-zh-data-persisted.png",
+        "01-candidate-review-zh.png",
+        "11-cycle-dependency-rejected-zh.png"
+      ]
+    }
+  ],
+  "checklist_12": [
+    {
+      "item": 1,
+      "name": "讨论导入及候选提取成功",
+      "status": "PASS",
+      "evidence_ids": "L01"
+    },
+    {
+      "item": 2,
+      "name": "人工确认后生成正式决策",
+      "status": "PASS",
+      "evidence_ids": "L01"
+    },
+    {
+      "item": 3,
+      "name": "重复提取不产生重复候选",
+      "status": "PASS",
+      "evidence_ids": "L02"
+    },
+    {
+      "item": 4,
+      "name": "决策链能够追加及提交版本",
+      "status": "PASS",
+      "evidence_ids": "L03"
+    },
+    {
+      "item": 5,
+      "name": "导师能够认可较早版本",
+      "status": "PASS",
+      "evidence_ids": "L04"
+    },
+    {
+      "item": 6,
+      "name": "审批后决策链锁定",
+      "status": "PASS",
+      "evidence_ids": "L04/L05"
+    },
+    {
+      "item": 7,
+      "name": "任务关联正确的认可节点",
+      "status": "PASS",
+      "evidence_ids": "G01"
+    },
+    {
+      "item": 8,
+      "name": "拓扑排序正确",
+      "status": "PASS",
+      "evidence_ids": "G02"
+    },
+    {
+      "item": 9,
+      "name": "循环依赖被拒绝",
+      "status": "PASS",
+      "evidence_ids": "G03"
+    },
+    {
+      "item": 10,
+      "name": "任务完成后状态正确联动",
+      "status": "PASS",
+      "evidence_ids": "G04"
+    },
+    {
+      "item": 11,
+      "name": "删除依赖后状态正确更新",
+      "status": "PASS",
+      "evidence_ids": "G05"
+    },
+    {
+      "item": 12,
+      "name": "导师看板、项目切换及双语显示正常",
+      "status": "FAIL",
+      "evidence_ids": "G06/U01"
+    }
+  ],
+  "checklist_passed": 11,
+  "checklist_total": 12,
+  "screenshots": [
+    "01-candidate-review-zh.png",
+    "02-candidate-confirmed-zh.png",
+    "03-confirmed-decision-record-zh.png",
+    "04-repeat-extraction-no-duplicate-zh.png",
+    "05-chain-two-submitted-nodes-zh.png",
+    "06-teacher-review-first-node-with-note-zh.png",
+    "07-chain-approved-and-locked-zh.png",
+    "08-three-tasks-created-zh.png",
+    "09-initial-topological-graph-zh.png",
+    "10-initial-task-readiness-zh.png",
+    "11-cycle-dependency-rejected-zh.png",
+    "12-task-readiness-after-A-completed-zh.png",
+    "13-graph-after-A-completed-zh.png",
+    "14-graph-after-removing-B-to-C-zh.png",
+    "15-task-readiness-after-removing-B-to-C-zh.png",
+    "16-teacher-progress-synchronized-readonly-zh.png",
+    "17-other-project-records-isolated-zh.png",
+    "18-returned-project-data-intact-zh.png",
+    "19-localization-zh-reviewed-candidate.png",
+    "20-localization-en-reviewed-candidate.png",
+    "21-after-refresh-zh-data-persisted.png"
+  ],
+  "finished_at": "2026-12-17T11:04:11"
+}

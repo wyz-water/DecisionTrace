@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class ExecutionTaskCreate(BaseModel):
     """A task from the chain discussion: who does what by when. Binds
-    to a specific decision node of the chain (default: the latest)."""
+    to a specific decision node of the chain (default: the approved node)."""
     owner: str
     description: str
     due_date: date | None = None
@@ -37,6 +37,7 @@ class ExecutionEdge(BaseModel):
 
 class ExecutionResponse(BaseModel):
     chain_id: int
+    project_id: int
     teacher_status: str | None
     has_cycles: bool
     tasks: list[ExecutionTask]

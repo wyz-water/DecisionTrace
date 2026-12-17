@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecisionTrace · PoC 独立标注工作台</title>
+<style>
+:root{--ink:#243744;--muted:#60727b;--line:#d4dde0;--paper:#f4f6f5;--white:#fff;--accent:#226e68;--soft:#e7f2ef;--warn:#895621;--bad:#a43232}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:var(--white);border-bottom:1px solid var(--line)}header>div,main{max-width:1100px;margin:auto;padding:22px}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:26px;margin:3px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.spacer{flex:1}
+label{display:block;font-weight:600;font-size:13px}input,select,textarea,button{font:inherit}input:not([type=file]),select,textarea{color:var(--ink);background:var(--white);border:1px solid #b7c6cb;border-radius:6px;padding:8px;width:100%}
+textarea{min-height:60px;resize:vertical}input[type=file]{max-width:100%}button{padding:8px 13px;border:1px solid #a9bfbe;border-radius:6px;background:var(--white);color:var(--ink);cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+.small{color:var(--muted);font-size:13px}.error{color:var(--bad);white-space:pre-wrap}.ok{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.unit{border:1px solid var(--line);border-radius:8px;margin:15px 0;padding:16px;scroll-margin:12px}.unit.done{border-left:4px solid var(--accent)}
+.source{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f4;padding:12px;border-radius:5px;font-size:16px;margin:10px 0}
+.source-meta{font-size:12px;color:var(--muted)}.choices button.active{background:var(--soft);border:2px solid var(--accent);font-weight:bold}
+.entity{background:#fbfcfc;border:1px solid var(--line);border-radius:7px;padding:12px;margin:9px 0}.entity label{margin-top:9px}
+.note{border-left:3px solid #b2bfbf;padding-left:10px;color:var(--muted)}.comparison{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:9px;border-radius:6px;font-size:13px}
+progress{width:100%;accent-color:var(--accent);height:9px}hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+[hidden]{display:none!important}.guide{margin-top:10px;padding:12px;background:var(--soft);border-radius:6px}.sticky{position:sticky;top:0;z-index:2;box-shadow:0 3px 8px #00000009}
+@media(max-width:600px){header>div,main{padding:12px}.panel{padding:12px}.row{gap:7px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">DecisionTrace · Part III / Evaluation</div>
+<h1>受控场景 PoC 标注工作台</h1><p class="small">本地、离线、无需账户。先独立标注 A 和 B，之后再进行 GOLD 仲裁。文件不会自动上传或写入项目。</p></div></header>
+<main>
+<section class="panel">
+<h2>1. 加载固定语料与标注身份</h2>
+<div class="grid">
+<div><label for="corpus">语料文件 corpus.json</label><input id="corpus" type="file" accept=".json,application/json"></div>
+<div><label for="role">标注角色</label><select id="role"><option value="A">A · 独立标注</option><option value="B">B · 独立标注</option><option value="GOLD">GOLD · 仲裁</option></select></div>
+<div><label for="code">标注员匿名编号</label><input id="code" placeholder="如 R01，勿填个人隐私"></div>
+</div>
+<div class="grid" style="margin-top:13px">
+<div><label for="resume">恢复同一角色的草稿（可选）</label><input id="resume" type="file" accept=".json,application/json"></div>
+</div>
+<div id="goldInputs" hidden><hr><p>仅仲裁阶段加载双方已完成的独立标注，逐句核对并解释有分歧的条目。</p>
+<div class="grid"><div><label for="aFile">A.json</label><input id="aFile" type="file" accept=".json,application/json"></div><div><label for="bFile">B.json</label><input id="bFile" type="file" accept=".json,application/json"></div></div></div>
+<div class="guide"><strong>标注规则：</strong>仅标明确形成的决策；未达成结论、假设、建议与普通任务不作为决策。标题保留核心决策内容（统一去掉可分离的 use / 采用 / 使用 等动词前缀）；只记录原文明确说明的理由和决策者；团队共同决策的决策者留空。原文片段必须是当前固定句子的精确子串。一个句子可有多个决策。</div>
+<p id="status" class="small" role="status" aria-live="polite">请加载 corpus.json。</p>
+</section>
+<section id="toolbar" class="panel sticky" hidden>
+<div class="row"><strong id="docTitle">讨论</strong><div class="spacer"></div><button id="prev">上一份</button><select id="docSelect" aria-label="选择讨论" style="width:auto"></select><button id="next">下一份</button></div>
+<div class="row" style="margin-top:10px"><span id="progressText" class="small"></span><div class="spacer"></div><button id="draft">下载草稿</button><button id="export" class="primary">导出完整标注</button></div>
+<progress id="progress" value="0" max="1"></progress>
+<p class="small">导出文件保存在浏览器下载目录，请复制到项目的 eval/controlled_workspace/。关闭页面前请保存草稿。</p>
+</section>
+<section id="body" class="panel" hidden><h2>2. 逐句标注</h2><div id="units"></div></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let corpus=null, entries={}, references={}, index=0, role="A", dirty=false;
+const clone=v=>JSON.parse(JSON.stringify(v));
+const status=(message,error=false)=>{$("status").textContent=message;$("status").className=error?"error":"ok";};
+function element(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+function button(text,fn,cls=""){const b=element("button",text,cls);b.type="button";b.onclick=fn;return b}
+async function loadJSON(file){if(!file)throw Error("请先选择文件");return JSON.parse((await file.text()).replace(/^\uFEFF/,""))}
+function allUnits(){return corpus?.discussions.flatMap(d=>d.units)||[]}
+function verifyCorpus(c){
+  if(c.schema!=="dt-pilot-corpus-v1"||typeof c.corpus_sha256!=="string"||!Array.isArray(c.discussions)||!c.discussions.length)throw Error("语料格式不正确");
+  const ids=new Set();for(const d of c.discussions){if(!Array.isArray(d.units)||!d.units.length)throw Error("空讨论");for(const u of d.units){if(ids.has(u.unit_id)||typeof u.text!=="string")throw Error("单位 ID 或原文无效");ids.add(u.unit_id)}}
+}
+function verifyAnnotation(data,expected,partial=false){
+  if(!corpus||data.schema!=="dt-pilot-annotation-v1"||data.corpus_sha256!==corpus.corpus_sha256||data.role!==expected||!data.entries||typeof data.entries!=="object")throw Error("标注角色或语料哈希不匹配");
+  const validIds=new Set(allUnits().map(u=>u.unit_id));
+  if(Object.keys(data.entries).some(k=>!validIds.has(k)))throw Error("标注中有未知单位");
+  if(!partial && Object.keys(data.entries).length!==validIds.size)throw Error("仲裁需要完整独立标注");
+}
+function clearData(){entries={};references={};index=0;dirty=false;$("resume").value="";$("aFile").value="";$("bFile").value=""}
+$("corpus").onchange=async()=>{
+  try{
+    const c=await loadJSON($("corpus").files[0]);verifyCorpus(c);
+    if(dirty&&!confirm("当前草稿未导出，确定更换语料？"))return;
+    corpus=c;clearData();$("toolbar").hidden=false;$("body").hidden=false;
+    $("docSelect").replaceChildren(...c.discussions.map((d,i)=>{const o=element("option",`${d.discussion_id} · ${d.units.length}句`);o.value=i;return o}));
+    status(`${c.kind==="real"?"真实语料（真实性由团队确认）":c.kind==="controlled"?"受控场景（虚构讨论，非真实会议）":"合成语料（仅供测试）"}：${c.discussions.length} 份，${allUnits().length} 个固定单位。`);
+    render();
+  }catch(e){status(e.message,true)}
+};
+$("role").onchange=()=>{
+  const nextRole=$("role").value;
+  if(dirty&&!confirm("切换角色会清空当前草稿，确定继续？")){$("role").value=role;return}
+  clearData();role=nextRole;$("goldInputs").hidden=role!=="GOLD";$("code").value="";render();
+};
+$("resume").onchange=async()=>{
+  try{
+    const a=await loadJSON($("resume").files[0]);verifyAnnotation(a,role,true);
+    if(dirty&&!confirm("恢复草稿将替换当前未导出的标注，确定继续？"))return;
+    entries=clone(a.entries);$("code").value=a.annotator_code||"";dirty=false;status("草稿已恢复");render();
+  }catch(e){status(e.message,true)}
+};
+for(const [input,expected] of [["aFile","A"],["bFile","B"]]) $(input).onchange=async()=>{
+  try{if(role!=="GOLD")throw Error("仅 GOLD 阶段可加载其他标注");
+    const a=await loadJSON($(input).files[0]);verifyAnnotation(a,expected);references[expected]=a;status(`${expected} 独立标注已加载`);render();
+  }catch(e){status(e.message,true)}
+};
+function freshEntity(unit){return {type:"DECISION",fields:{title:"",rationale:null,decided_by:null},span:unit.text}}
+function entryValid(unit,row){
+  if(!row||![0,1].includes(row.label)||!Array.isArray(row.entities)||Boolean(row.entities.length)!==Boolean(row.label))return false;
+  return row.entities.every(e=>e.type==="DECISION"&&typeof e.fields?.title==="string"&&e.fields.title.trim()&&typeof e.span==="string"&&e.span.trim()&&unit.text.includes(e.span)&&["rationale","decided_by"].every(f=>e.fields[f]===null||typeof e.fields[f]==="string"&&e.fields[f].trim()));
+}
+function normalizedEntry(row){return JSON.stringify({label:row?.label,entities:(row?.entities||[]).map(e=>({span:e.span,fields:{title:e.fields.title,rationale:e.fields.rationale,decided_by:e.fields.decided_by}})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))})}
+function disagrees(uid){return references.A&&references.B&&normalizedEntry(references.A.entries[uid])!==normalizedEntry(references.B.entries[uid])}
+function progress(){
+  if(!corpus)return;
+  const units=allUnits();const n=units.filter(u=>entryValid(u,entries[u.unit_id])&&(!disagrees(u.unit_id)||entries[u.unit_id]?.note?.trim())).length;
+  $("progress").max=units.length;$("progress").value=n;$("progressText").textContent=`有效标注 ${n} / ${units.length} · ${role}`;
+}
+function touch(){dirty=true;progress()}
+function render(){
+  if(!corpus)return;
+  index=Math.max(0,Math.min(index,corpus.discussions.length-1));
+  const d=corpus.discussions[index];$("docTitle").textContent=`${d.discussion_id} · ${index+1}/${corpus.discussions.length}`;$("docSelect").value=index;
+  $("prev").disabled=index===0;$("next").disabled=index===corpus.discussions.length-1;
+  const container=$("units");container.replaceChildren();
+  for(const unit of d.units){
+    const uid=unit.unit_id;let row=entries[uid];const card=element("article",undefined,"unit"+(entryValid(unit,row)?" done":""));
+    card.id=uid;card.append(element("div",uid,"source-meta"),element("div",unit.text,"source"));
+    const choices=element("div",undefined,"row choices");
+    for(const [value,label] of [[0,"无明确决策 · 0"],[1,"有明确决策 · 1"]]){
+      choices.append(button(label,()=>{
+        if(value===0&&row?.entities?.some(e=>e.fields.title?.trim())&&!confirm("清空此句已录入的决策？"))return;
+        entries[uid]={label:value,entities:value===1?(row?.entities?.length?row.entities:[freshEntity(unit)]):[],note:row?.note||""};touch();render();
+      },row?.label===value?"active":""));
+    }
+    card.append(choices);
+    if(role==="GOLD"){
+      const comp=element("div",undefined,"grid");
+      for(const ref of ["A","B"]){
+        const source=references[ref]?.entries[uid];
+        const c=element("div",undefined,"comparison");
+        c.append(element("strong",`标注 ${ref}`));
+        c.append(element("div",source?`${source.label?"有决策":"无决策"}\n${source.entities.map(e=>`${e.fields.title}\n理由：${e.fields.rationale||"—"}\n决策者：${e.fields.decided_by||"团队/未明确"}\n原文：${e.span}`).join("\n\n")}`:"尚未加载"));
+        if(source)c.append(button(`采用 ${ref}`,()=>{entries[uid]=clone(source);entries[uid].note=row?.note||"";touch();render()}));
+        comp.append(c);
+      }
+      card.append(comp);
+      if(disagrees(uid))card.append(element("p","此句存在分歧，GOLD 必须记录仲裁依据。","error"));
+    }
+    if(row?.label===1){
+      row.entities.forEach((entity,i)=>{
+        const ed=element("div",undefined,"entity");const titleRow=element("div",undefined,"row");
+        titleRow.append(element("strong",`决策 ${i+1}`),element("div",undefined,"spacer"),button("删除",()=>{
+          row.entities.splice(i,1);if(!row.entities.length)row.label=0;touch();render();
+        }));ed.append(titleRow);
+        for(const [key,label] of [["title","决策标题（必填）"],["rationale","明确理由（无则留空）"],["decided_by","明确决策者（共同决定留空）"],["span","精确原文片段"]]){
+          const l=element("label",label), input=key==="span"||key==="rationale"?element("textarea"):element("input");
+          input.value=key==="span"?entity.span:entity.fields[key]??"";
+          input.oninput=()=>{if(key==="span")entity.span=input.value;else entity.fields[key]=key==="title"?input.value:input.value.trim()||null;touch()};
+          l.append(input);ed.append(l);
+        }
+        card.append(ed);
+      });
+      card.append(button("+ 添加另一项决策",()=>{row.entities.push(freshEntity(unit));touch();render()}));
+    }
+    if(role==="GOLD"&&row){
+      const l=element("label",disagrees(uid)?"仲裁原因（必填）":"仲裁说明（可选）");
+      const input=element("textarea");input.value=row.note||"";input.oninput=()=>{row.note=input.value;touch()};l.append(input);card.append(l);
+    }
+    container.append(card);
+  }
+  progress();
+}
+$("prev").onclick=()=>{index--;render()};$("next").onclick=()=>{index++;render()};$("docSelect").onchange=()=>{index=Number($("docSelect").value);render()};
+function download(complete){
+  try{
+    if(!corpus)throw Error("先加载语料");
+    const code=$("code").value.trim();
+    if(complete&&!code)throw Error("请填写匿名标注员编号");
+    if(complete&&role==="GOLD"&&(!references.A||!references.B))throw Error("GOLD 导出前须加载完整 A 和 B");
+    if(complete){
+      const invalid=allUnits().filter(u=>!entryValid(u,entries[u.unit_id])||(disagrees(u.unit_id)&&!entries[u.unit_id]?.note?.trim()));
+      if(invalid.length)throw Error(`尚有 ${invalid.length} 个单位不完整，首个：${invalid[0].unit_id}`);
+    }
+    const data={schema:"dt-pilot-annotation-v1",corpus_sha256:corpus.corpus_sha256,role,annotator_code:code,exported_at:new Date().toISOString(),entries:clone(entries)};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);
+    const a=element("a");a.href=url;a.download=complete?`${role}.json`:`${role}-draft.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    dirty=false;status(`已请求下载 ${a.download}。请确认浏览器下载成功并保存至工作区。`);
+  }catch(e){status(e.message,true)}
+}
+$("draft").onclick=()=>download(false);$("export").onclick=()=>download(true);
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=""}});
+</script>
+</body>
+</html>

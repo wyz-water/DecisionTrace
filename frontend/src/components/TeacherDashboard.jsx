@@ -1,9 +1,35 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { personColor } from "../personColors";
 import ExecutionBoard from "./ExecutionBoard.jsx";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+
+async function fetchGroups(t, signal) {
+  const projectsResponse = await fetch(`${API_URL}/projects`, { signal });
+  if (!projectsResponse.ok) throw new Error(t("teacher.loadFailed"));
+  const projects = await projectsResponse.json();
+  const entries = [];
+
+  for (const project of projects) {
+    const chainsResponse = await fetch(
+      `${API_URL}/chains?project_id=${project.id}&submitted_only=true`, { signal }
+    );
+    if (!chainsResponse.ok) throw new Error(t("teacher.loadFailed"));
+    const chains = await chainsResponse.json();
+    const withDetails = [];
+
+    for (const chain of chains) {
+      const detailResponse = await fetch(`${API_URL}/chains/${chain.id}`, { signal });
+      withDetails.push({
+        ...chain,
+        detail: detailResponse.ok ? await detailResponse.json() : null,
+      });
+    }
+    entries.push({ project, chains: withDetails });
+  }
+  return entries;
+}
 
 /**
  * The supervisor's side.
@@ -25,72 +51,46 @@ export default function TeacherDashboard({ section = "awaiting" }) {
   const [notes, setNotes] = useState({});  // keyed by decision node id
   const [progressDecisionId, setProgressDecisionId] = useState(null);
 
+  const applyGroups = useCallback((entries) => {
+    setGroups(entries);
+    setProgressDecisionId((current) => {
+      const decisionIds = entries.flatMap(({ chains }) =>
+        chains
+          .filter((chain) => chain.teacher_status === "APPROVED")
+          .flatMap((chain) =>
+            (chain.detail?.nodes ?? [])
+              .filter((node) => node.teacher_status === "APPROVED")
+              .map((node) => node.id)
+          )
+      );
+      return decisionIds.includes(current) ? current : decisionIds[0] ?? null;
+    });
+  }, []);
+
   async function loadGroups() {
-    setError("");
-
     try {
-      const projectsResponse = await fetch(`${API_URL}/projects`);
-
-      if (!projectsResponse.ok) {
-        throw new Error(t("teacher.loadFailed"));
-      }
-
-      const projects = await projectsResponse.json();
-      const entries = [];
-
-      for (const project of projects) {
-        const chainsResponse = await fetch(
-          `${API_URL}/chains?project_id=${project.id}&submitted_only=true`
-        );
-
-        if (!chainsResponse.ok) {
-          throw new Error(t("teacher.loadFailed"));
-        }
-
-        const chains = await chainsResponse.json();
-
-        // Fetch the full detail of every awaiting chain so the whole
-        // chain renders inline.
-        const withDetails = [];
-
-        for (const chain of chains) {
-          const detailResponse = await fetch(
-            `${API_URL}/chains/${chain.id}`
-          );
-
-          withDetails.push({
-            ...chain,
-            detail: detailResponse.ok ? await detailResponse.json() : null,
-          });
-        }
-
-        entries.push({ project, chains: withDetails });
-      }
-
-      setGroups(entries);
-      setProgressDecisionId((current) => {
-        const decisionIds = entries.flatMap(({ chains }) =>
-          chains
-            .filter((chain) => chain.teacher_status === "APPROVED")
-            .flatMap((chain) =>
-              (chain.detail?.nodes ?? [])
-                .filter((node) => node.teacher_status === "APPROVED")
-                .map((node) => node.id)
-            )
-        );
-        return decisionIds.includes(current)
-          ? current
-          : decisionIds[0] ?? null;
-      });
+      const entries = await fetchGroups(t);
+      setError("");
+      applyGroups(entries);
     } catch (err) {
       setError(te(err.message) || t("teacher.loadFailed"));
     }
   }
 
   useEffect(() => {
-    loadGroups();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const controller = new AbortController();
+    fetchGroups(t, controller.signal)
+      .then(entries => {
+        if (!controller.signal.aborted) {
+          setError("");
+          applyGroups(entries);
+        }
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) setError(te(err.message) || t("teacher.loadFailed"));
+      });
+    return () => controller.abort();
+  }, [t, te, applyGroups]);
 
   async function act(chain, node, status) {
     setBusyNode(node.id);

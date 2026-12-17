@@ -27,6 +27,8 @@ class DecisionResponse(BaseModel):
     id: int
     project_id: int
     source_discussion_id: int | None
+    source_candidate_id: int | None = None
+    verdict_at: datetime | None = None
     title: str
     rationale: str | None
     decided_by: str | None = None

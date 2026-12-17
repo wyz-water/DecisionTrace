@@ -1,0 +1,6 @@
+A pilot participant asked whether imported notes remain available after review.
+The group discussed removing the raw text once a record is confirmed.
+Our final choice is to retain the original discussion until the project owner deletes it.
+Jade chose an explicit deletion confirmation because accidental deletion would be difficult to reverse.
+A fixed retention period has not been selected.
+Two examples of the confirmation dialog will be prepared.

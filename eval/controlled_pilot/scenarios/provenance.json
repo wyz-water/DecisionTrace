@@ -1,0 +1,11 @@
+{
+  "source_description": "AI-authored fictional controlled project-design discussions for DecisionTrace; not transcripts of actual meetings, participants, or events.",
+  "collection_period": "Constructed for Assignment 3 evaluation; no historical meeting collection.",
+  "selection_method": "Twenty new scripted discussions, 10 English and 10 Chinese; each has six fixed sentence units. Includes explicit decisions, suggestions, conditional/negative statements, unresolved topics, revisions, and mixed decision styles. No extractor was executed during scenario authorship.",
+  "anonymization": "Fictional names and scenarios; no real participant records.",
+  "permission_confirmed": false,
+  "anonymized": true,
+  "external_model_processing_approved": false,
+  "controlled_scenario": true,
+  "authoring_method": "ChatGPT-generated scenarios; team must independently annotate before scoring. This is a separate scenario set, not a statistically representative or human-authored independent corpus."
+}

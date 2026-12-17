@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
@@ -99,13 +100,8 @@ def extract_from_discussion(
     seen = set()
 
     for row in existing:
-        seen.update(
-            _candidate_keys(
-                row.candidate_type,
-                json.loads(row.payload),
-                row.source_text
-            )
-        )
+        for stored in {row.payload, row.original_payload} - {None}:
+            seen.update(_candidate_keys(row.candidate_type, json.loads(stored), row.source_text))
 
     created = []
     skipped = 0
@@ -128,6 +124,8 @@ def extract_from_discussion(
             discussion_id=discussion.id,
             candidate_type=item["candidate_type"],
             payload=json.dumps(item["payload"]),
+            original_payload=json.dumps(item["payload"]),
+            extraction_method=item.get("extraction_method"),
             source_text=item.get("source_text"),
             status="PENDING"
         )
@@ -183,23 +181,19 @@ def get_candidates(
         Candidate.id.desc()
     )
 
-    rows, total = paginate(query, page)
-
-    # Per-person review ("review mine"): only that maker's DECISION
-    # candidates remain. Filtered in Python — the per-person queue is
-    # small and the payload is JSON.
     if decided_by is not None:
-        key = decided_by.strip()
-
-        rows = [
-            candidate
-            for candidate in rows
-            if candidate.candidate_type == "DECISION"
-            and _field(json.loads(candidate.payload), "decided_by")
-            and _field(json.loads(candidate.payload), "decided_by").strip().lower()
-            == key.lower()
+        # Filter the full ordered result before taking a page. SQLite JSON
+        # functions are avoided here for portability of the small prototype.
+        key = decided_by.strip().casefold()
+        matches = [
+            candidate for candidate in query.filter(Candidate.candidate_type == "DECISION").all()
+            if (_field(json.loads(candidate.payload), "decided_by") or "").casefold() == key
+            and _field(json.loads(candidate.payload), "decided_by") is not None
         ]
-        total = len(rows)
+        total = len(matches)
+        rows = matches[page.offset:page.offset + page.limit]
+    else:
+        rows, total = paginate(query, page)
 
     return page_response(
         [_serialize_candidate(db, candidate) for candidate in rows],
@@ -380,6 +374,7 @@ def _confirm_pending(db, candidate_id):
     record = Decision(
         project_id=candidate.project_id,
         source_discussion_id=candidate.discussion_id,
+        source_candidate_id=candidate.id,
         title=title,
         rationale=_field(payload, "rationale"),
         decided_by=_field(payload, "decided_by"),
@@ -389,6 +384,7 @@ def _confirm_pending(db, candidate_id):
     db.add(record)
 
     candidate.status = "CONFIRMED"
+    candidate.reviewed_at = datetime.now(timezone.utc)
 
     db.commit()
     db.refresh(record)
@@ -449,6 +445,7 @@ def reject_candidate(
         )
 
     candidate.status = "REJECTED"
+    candidate.reviewed_at = datetime.now(timezone.utc)
     candidate.review_comment = reject.comment
 
     db.commit()

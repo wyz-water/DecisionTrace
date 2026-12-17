@@ -21,6 +21,9 @@ class Decision(Base):
         nullable=True
     )
 
+    source_candidate_id = Column(Integer, ForeignKey("candidates.id"), nullable=True)
+    verdict_at = Column(UTCDateTime(), nullable=True)
+
     title = Column(
         String(200),
         nullable=False

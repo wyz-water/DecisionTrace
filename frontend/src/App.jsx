@@ -17,7 +17,7 @@ import { buildDecisionNumbers } from "./decisionNumbers";
 import usePagedList from "./usePagedList.js";
 import { readView } from "./views.js";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 // Page sizes are chosen per surface, not globally: the candidate grid is
 // two columns, so 4 fills exactly two rows; the audit timeline is taller,
@@ -45,7 +45,7 @@ function App() {
   const [project, setProject] = useState(null);
   const [projects, setProjects] = useState([]);
   const [decisions, setDecisions] = useState([]);
-  const [decisionId, setDecisionId] = useState(null);
+  const [selectedDecisionId, setDecisionId] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -105,8 +105,12 @@ function App() {
     }
   );
 
+  // Derive a valid selection immediately when approval or refresh removes a node.
   const visibleDecision =
-    visibleDecisions.find((item) => item.id === decisionId) ?? null;
+    visibleDecisions.find((item) => item.id === selectedDecisionId) ??
+    visibleDecisions[0] ??
+    null;
+  const decisionId = visibleDecision?.id ?? null;
 
   function supervisorStatusLabel(decision) {
     if (decision.teacher_status === "PENDING") {
@@ -131,19 +135,6 @@ function App() {
 
     return t("chains.statusDraft");
   }
-
-  // When the selected decision is no longer visible (its chain got
-  // approved and it moved to the execution group), fall back to the
-  // first visible one.
-  useEffect(() => {
-    if (
-      visibleDecisions.length > 0 &&
-      !visibleDecisions.some((item) => item.id === decisionId)
-    ) {
-      setDecisionId(visibleDecisions[0].id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visibleDecisions.length, decisionId]);
 
   const discussions = usePagedList(
     projectId ? `${API_URL}/discussions?project_id=${projectId}` : null,
@@ -236,11 +227,16 @@ function App() {
       activeProjectIdRef.current = activeProject.id;
       setProject(activeProject);
       setDecisions(decisionsData);
-      setDecisionId((previous) =>
-        decisionsData.some((item) => item.id === previous)
-          ? previous
-          : decisionsData[0]?.id ?? null
+      const eligible = decisionsData.filter(
+        (item) => item.teacher_status !== "APPROVED" &&
+          item.teacher_status !== "REJECTED"
       );
+      setDecisionId((previous) => {
+        const preferred = keepSelected ?? previous;
+        return eligible.some((item) => item.id === preferred)
+          ? preferred
+          : eligible[0]?.id ?? null;
+      });
       return true;
     } catch (err) {
       if (requestId === dashboardRequestRef.current) {
@@ -408,10 +404,7 @@ function App() {
   }, [projectId]);
 
   function startDecisionEdit() {
-    const decision =
-      decisions.find((item) => item.id === decisionId) ??
-      decisions[0] ??
-      null;
+    const decision = visibleDecision;
 
     if (!decision) {
       return;
@@ -429,10 +422,7 @@ function App() {
   }
 
   async function saveDecision() {
-    const decision =
-      decisions.find((item) => item.id === decisionId) ??
-      decisions[0] ??
-      null;
+    const decision = visibleDecision;
 
     if (!decision) {
       return;
@@ -572,6 +562,7 @@ function App() {
 
         {view === "chains" && (
           <ChainPanel
+            key={projectId}
             projectId={projectId}
             decisions={decisions}
           />
@@ -922,6 +913,7 @@ function App() {
             />
 
             <CandidatesPanel
+              key={projectId}
               projectId={projectId}
               pending={pendingCandidates}
               reviewed={reviewedCandidates}

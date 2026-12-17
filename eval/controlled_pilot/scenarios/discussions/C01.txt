@@ -1,0 +1,6 @@
+The demonstration needs a way to take records outside the application.
+Eva suggested offering PDF export as well as a spreadsheet.
+The group agreed to provide CSV export for the first release because it can be inspected in common spreadsheet tools.
+No decision was made about the PDF layout.
+Owen will draft the example export for Thursday.
+The remaining formats will be discussed after the demonstration.
