@@ -273,6 +273,24 @@ function ExecutionBoardContent({
     }
   }
 
+  function checkMessage(check) {
+    if (check.type === "cycle") return t("execution.issue.cycle");
+    const task = execution.tasks.find((item) => item.id === check.task_id);
+    // A backend predating task IDs still provides a usable message.
+    if (!task) return check.message;
+    const details = { task: task.description, owner: task.owner };
+    if (check.type === "blocked") {
+      return t("execution.issue.blocked", { ...details, names: task.blocked_by.join(", ") });
+    }
+    if (check.type === "out_of_order") {
+      const names = [...task.waiting_on, ...task.blocked_by].join(", ");
+      return task.status === "COMPLETED"
+        ? t("execution.issue.completed", { ...details, names })
+        : t("execution.issue.started", { ...details, names });
+    }
+    return check.message;
+  }
+
   if (!execution) {
     return (
       <p className="muted" role="status">
@@ -603,7 +621,7 @@ function ExecutionBoardContent({
               <span className="execution-check-type">
                 {t(`execution.check.${check.type}`, {}, check.type)}
               </span>
-              {check.message}
+              {checkMessage(check)}
             </p>
           ))}
         </div>

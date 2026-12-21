@@ -15,7 +15,7 @@ Meeting text (paste/import)
       ↓ extract → candidates → review
 Decisions ──→ Decision chains ──submit──→ Awaiting decision
    (per-node discussion,     (full chain inline; annotate /
-    revisions as new nodes)   approve / hold / reject ANY point)
+    revisions as new nodes)   approve / hold / reject a point)
                                         Approved point
                                               ↓
 Execution (tasks, topological order, AI checks)
@@ -24,10 +24,14 @@ Execution (tasks, topological order, AI checks)
 
 Key rules:
 
-- **Approval is a selection.** The supervisor picks the decision point
-  they judge best — not necessarily the newest. Choosing one overrules
-  the chain's other points (they become *Rejected*), and the chain
-  locks: no further revisions while it executes.
+- **Approval is a selection.** Submission applies to the chain. The
+  supervisor can approve any confirmed point, including an earlier one.
+  Other pending or held points become *Rejected*. Untouched drafts keep
+  their status. Approval locks the chain against further revisions.
+- Deleting a discussion removes its candidates and clears both source
+  links on the confirmed decisions. The decisions and their history remain.
+  Deleting a project removes its records. If the project still has legacy
+  snapshots, arguments or decision dependencies, deletion returns HTTP 409.
 - **The AI proposes, humans confirm.** Extraction (rule engine first,
   optional LLM path) yields candidates with the exact source sentence;
   nothing is written without the human gate.
@@ -50,34 +54,33 @@ This is an AI-assisted Part III working revision, not a claim that all course su
 
 ### Stack and local run
 
-Recommended Python 3.11+ (backend validated on Python 3.13.5) and Node.js 22.13+ (use a supported version compatible with the lockfile; Node 22.16.0 was available during review). Keep the backend local; **the prototype has no authentication**.
+Recommended Python 3.11+ and Node.js 22.13+ (tested on Windows with Python 3.12.6 and Node.js 24.16.0). Keep the backend local. **The prototype has no authentication.**
 
-Create and activate the backend environment:
+Start in the project root. Choose one setup below. Use a fresh virtual environment when switching Python versions. Reusing an old directory can leave incompatible compiled packages behind.
+
+Windows PowerShell (use `py -0p` to check the installed interpreters)
+
+```powershell
+Set-Location backend
+py -3.12 -m venv .venv312
+.\.venv312\Scripts\python.exe -m pip install -r requirements-tested.txt
+.\.venv312\Scripts\python.exe -m pip check
+.\.venv312\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, use `.\.venv312\Scripts\python.exe` in place of `python` in the commands below while in `backend`.
+
+macOS/Linux
 
 ```bash
 cd backend
-python -m venv .venv
-```
-
-macOS/Linux:
-
-```bash
+python3 -m venv .venv
 source .venv/bin/activate
-```
-
-Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Install the dependencies:
-
-```bash
 python -m pip install -r requirements-tested.txt
+python -m pip check
 ```
 
-`requirements-tested.txt` lists direct dependencies with versions installed in the actual backend test environment; the original Part II lock-style `requirements.txt` is also retained (with HTTPX added for API tests). A clean install of either was not verified in the offline review environment.
+Use `requirements-tested.txt` for this version. The historical Part II `requirements.txt` has different pins and requires Python 3.11 or later.
 
 Optional demo data (destructive: **only use on a disposable database or back up your data first**):
 
@@ -85,7 +88,7 @@ Optional demo data (destructive: **only use on a disposable database or back up 
 python seed_demo.py
 ```
 
-The seed script creates tables on a clean checkout and rebuilds all demo rows. Startup also adds nullable Part III columns to older databases without inventing past provenance. Existing databases should be backed up before upgrade.
+The seed script replaces all current projects in `backend/decisiontrace.db` with two example groups and refreshes `decisiontrace.pristine.db`. Skip it to keep your own projects. **Back up an existing database before the first server start.** Startup adds missing columns to older databases, leaves unknown historical values empty and clears invalid candidate references. Running the tests alone does not upgrade your database.
 
 Start the backend:
 
@@ -103,7 +106,7 @@ npm run dev
 
 Open http://localhost:5173. The default API address is `http://127.0.0.1:8000`; copy `frontend/.env.example` to `.env.local` to override `VITE_API_URL`. CORS currently permits only the local development frontend origins. The backend docs are at http://127.0.0.1:8000/docs.
 
-Frontend source was modified, but npm installation failed offline due to uncached dependencies. On your machine run `npm ci`, `npm run build` and `npm run lint`; then verify both languages and the dynamic dependency editor in Execute → Execution order. Do not represent those checks as passed until you actually run them.
+From `frontend/`, run `npm run build`, `npm run lint` and `node ../scripts/check_i18n_acceptance.mjs` to verify the production build, lint rules and locale dictionaries.
 
 ### Extraction configuration
 
@@ -133,7 +136,7 @@ From `backend/` with the environment activated:
 python -m unittest discover -s tests -v
 ```
 
-**Actual recorded result:** 56 passing tests (40 existing + 16 new); demo seed succeeded. See `eval/runs/backend-tests.txt`.
+The archived Part III run in `eval/runs/backend-tests.txt` records 56 passing tests. The current suite also covers older database upgrades, project and discussion deletion, approval eligibility, execution warnings and demo data integrity.
 
 From project root, with the backend environment activated:
 

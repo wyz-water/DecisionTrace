@@ -8,6 +8,7 @@ from fastapi import (
     HTTPException,
     UploadFile,
 )
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -183,6 +184,8 @@ def get_discussions(
     ]
 
     return page_response(items, total, page)
+
+
 @router.delete(
     "/{discussion_id}",
     response_model=DiscussionResponse
@@ -201,16 +204,25 @@ def delete_discussion(
             detail="Discussion not found"
         )
 
-    # Candidates live and die with their source text. Records already
-    # confirmed from them stay authoritative; only the pointer back to
-    # this discussion is cleared so nothing references a missing row.
+    # Confirmed decisions and their histories survive. Detach both links
+    # before deleting candidates, whose IDs SQLite can reuse in another group.
+    db.query(Decision).filter(
+        Decision.source_discussion_id == discussion.id
+    ).update(
+        {"source_discussion_id": None, "source_candidate_id": None},
+        synchronize_session=False,
+    )
+
+    # Legacy arguments also retain an optional link to their discussion.
+    if inspect(db.connection()).has_table("arguments"):
+        db.execute(
+            text("UPDATE arguments SET discussion_id = NULL WHERE discussion_id = :id"),
+            {"id": discussion.id},
+        )
+
     db.query(Candidate).filter(
         Candidate.discussion_id == discussion.id
     ).delete(synchronize_session=False)
-
-    db.query(Decision).filter(
-        Decision.source_discussion_id == discussion.id
-    ).update({"source_discussion_id": None}, synchronize_session=False)
 
     db.delete(discussion)
     db.commit()

@@ -1,11 +1,12 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
+from app.migrations import migrate_sqlite
 
-# Model imports register the tables with SQLAlchemy metadata; legacy
-# tables (Snapshot, Argument) stay registered so create_all does not
-# drop anything and the demo database keeps working.
+# Register the active models. create_all leaves unrelated legacy tables intact.
 from app.models.project import Project  # noqa: F401
 from app.models.discussion import Discussion  # noqa: F401
 from app.models.decision import Decision  # noqa: F401
@@ -26,16 +27,23 @@ from app.routes.candidates import router as candidates_router
 from app.routes.chains import router as chains_router
 
 
-from app.migrations import migrate_sqlite
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
+    migrate_sqlite(engine)
 
-Base.metadata.create_all(bind=engine)
-migrate_sqlite(engine)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Importing the app for isolated tests must not migrate the user's DB.
+    initialize_database()
+    yield
 
 
 app = FastAPI(
     title="DecisionTrace API",
     description="Backend API for the DecisionTrace project",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,

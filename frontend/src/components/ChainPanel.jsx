@@ -11,7 +11,7 @@ const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replac
  * submitted to the supervisor when mature. This is the student-side
  * core of the repositioned system.
  */
-export default function ChainPanel({ projectId, decisions }) {
+export default function ChainPanel({ projectId, decisions, decisionNumber }) {
   const { t, te, formatDateTime } = useI18n();
 
   const [chains, setChains] = useState([]);
@@ -464,7 +464,7 @@ export default function ChainPanel({ projectId, decisions }) {
             .filter((decision) => decision.chain_id == null)
             .map((decision) => (
               <option key={decision.id} value={decision.id}>
-                #{decision.id} {decision.title}
+                {decisionNumber(decision)} {decision.title}
               </option>
             ))}
         </select>

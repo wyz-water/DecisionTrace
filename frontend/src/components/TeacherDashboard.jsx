@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { personColor } from "../personColors";
 import ExecutionBoard from "./ExecutionBoard.jsx";
@@ -31,6 +31,41 @@ async function fetchGroups(t, signal) {
   return entries;
 }
 
+function ProjectProgress({ options }) {
+  const { t } = useI18n();
+  const [selectedId, setSelectedId] = useState(null);
+  const selected = options.find((option) => option.decisionId === selectedId) ?? options[0];
+
+  if (!selected) {
+    return <p className="pipeline-error">{t("teacher.loadFailed")}</p>;
+  }
+
+  return (
+    <>
+      <div className="chain-create">
+        <select
+          value={selected.decisionId}
+          aria-label={t("execute.pickDecision")}
+          onChange={(event) => setSelectedId(Number(event.target.value))}
+        >
+          {options.map((option) => (
+            <option key={option.decisionId} value={option.decisionId}>
+              {option.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <ExecutionBoard
+        key={selected.decisionId}
+        chainId={selected.chainId}
+        decisionId={selected.decisionId}
+        readOnly
+      />
+    </>
+  );
+}
+
 /**
  * The supervisor's side.
  *
@@ -45,33 +80,16 @@ async function fetchGroups(t, signal) {
 export default function TeacherDashboard({ section = "awaiting" }) {
   const { t, te, formatDateTime } = useI18n();
 
-  const [groups, setGroups] = useState([]);
+  const [groups, setGroups] = useState(null);
   const [error, setError] = useState("");
   const [busyNode, setBusyNode] = useState(null);
   const [notes, setNotes] = useState({});  // keyed by decision node id
-  const [progressDecisionId, setProgressDecisionId] = useState(null);
-
-  const applyGroups = useCallback((entries) => {
-    setGroups(entries);
-    setProgressDecisionId((current) => {
-      const decisionIds = entries.flatMap(({ chains }) =>
-        chains
-          .filter((chain) => chain.teacher_status === "APPROVED")
-          .flatMap((chain) =>
-            (chain.detail?.nodes ?? [])
-              .filter((node) => node.teacher_status === "APPROVED")
-              .map((node) => node.id)
-          )
-      );
-      return decisionIds.includes(current) ? current : decisionIds[0] ?? null;
-    });
-  }, []);
 
   async function loadGroups() {
     try {
       const entries = await fetchGroups(t);
       setError("");
-      applyGroups(entries);
+      setGroups(entries);
     } catch (err) {
       setError(te(err.message) || t("teacher.loadFailed"));
     }
@@ -83,14 +101,14 @@ export default function TeacherDashboard({ section = "awaiting" }) {
       .then(entries => {
         if (!controller.signal.aborted) {
           setError("");
-          applyGroups(entries);
+          setGroups(entries);
         }
       })
       .catch(err => {
         if (!controller.signal.aborted) setError(te(err.message) || t("teacher.loadFailed"));
       });
     return () => controller.abort();
-  }, [t, te, applyGroups]);
+  }, [t, te]);
 
   async function act(chain, node, status) {
     setBusyNode(node.id);
@@ -198,6 +216,12 @@ export default function TeacherDashboard({ section = "awaiting" }) {
                   {formatDateTime(node.created_at)}
                 </span>
 
+                {node.status !== "CONFIRMED" && (
+                  <span className="chain-status-chip">
+                    {t(`status.${node.status}`)}
+                  </span>
+                )}
+
                 {node.teacher_status && (
                   <span className="chain-status-chip">
                     {t(
@@ -260,7 +284,7 @@ export default function TeacherDashboard({ section = "awaiting" }) {
                 <button
                   type="button"
                   className="primary-button"
-                  disabled={busyNode === node.id}
+                  disabled={busyNode === node.id || node.status !== "CONFIRMED"}
                   onClick={() => act(chain, node, "APPROVED")}
                 >
                   {t("teacher.approve")}
@@ -311,7 +335,9 @@ export default function TeacherDashboard({ section = "awaiting" }) {
 
       {error && <p className="pipeline-error">{te(error)}</p>}
 
-      {groups.length === 0 ? (
+      {groups === null ? (
+        !error && <p className="muted" role="status">{t("common.loading")}</p>
+      ) : groups.length === 0 ? (
         <p className="muted">{t("teacher.noGroups")}</p>
       ) : (
         groups.map(({ project, chains }) => {
@@ -355,41 +381,7 @@ export default function TeacherDashboard({ section = "awaiting" }) {
                   {approved.length === 0 ? (
                     <p className="muted">{t("teacher.noInProgress")}</p>
                   ) : (
-                    <>
-                      <div className="chain-create">
-                        <select
-                          value={progressDecisionId ?? ""}
-                          aria-label={t("execute.pickDecision")}
-                          onChange={(event) =>
-                            setProgressDecisionId(
-                              Number(event.target.value)
-                            )
-                          }
-                        >
-                          {progressOptions.map((option) => (
-                            <option
-                              key={option.decisionId}
-                              value={option.decisionId}
-                            >
-                              {option.title}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {progressDecisionId != null && (
-                        <ExecutionBoard
-                          chainId={
-                            progressOptions.find(
-                              (option) =>
-                                option.decisionId === progressDecisionId
-                            )?.chainId ?? null
-                          }
-                          decisionId={progressDecisionId}
-                          readOnly
-                        />
-                      )}
-                    </>
+                    <ProjectProgress options={progressOptions} />
                   )}
                 </div>
               </div>

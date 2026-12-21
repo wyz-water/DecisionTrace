@@ -43,8 +43,7 @@ router = APIRouter(
 
 
 def _latest_node(db, chain):
-    """The chain's live decision: its newest node. Earlier nodes are
-    the chain's history — readable, but not approvable or executable."""
+    """Default target for submission or a verdict without a node ID."""
     return (
         db.query(Decision)
         .filter(Decision.chain_id == chain.id)
@@ -87,6 +86,12 @@ def _chain_response(db, chain):
 
 
 TEACHER_STATUSES = {"APPROVED", "REJECTED", "HELD"}
+
+
+def _require_confirmed(decision: Decision):
+    # Older databases may contain an approval of an inactive decision.
+    if decision.status != "CONFIRMED":
+        raise HTTPException(400, "Only confirmed decisions can be approved or executed")
 
 
 def _chain_detail(db, chain):
@@ -395,6 +400,9 @@ def teacher_action(
                 detail="The verdict decision is not a node of this chain",
             )
 
+        if status == "APPROVED":
+            _require_confirmed(target)
+
         target.teacher_status = status
         target.verdict_at = datetime.now(timezone.utc)
 
@@ -475,40 +483,29 @@ def add_chain_task(
             detail="Task owner and description are required",
         )
 
-    decision_id = request.decision_id
-
-    if decision_id is None:
-        approved_node = db.query(Decision).filter(
-            Decision.chain_id == chain.id,
-            Decision.teacher_status == "APPROVED",
-        ).first()
-        decision_id = approved_node.id if approved_node else None
+    nodes = db.query(Decision).filter(Decision.chain_id == chain.id)
+    if request.decision_id is None:
+        target_node = nodes.filter(Decision.teacher_status == "APPROVED").first()
     else:
-        node = db.query(Decision).filter(
-            Decision.id == decision_id,
-            Decision.chain_id == chain.id,
-        ).first()
+        target_node = nodes.filter(Decision.id == request.decision_id).first()
 
-        if not node:
+        if not target_node:
             raise HTTPException(
                 status_code=400,
                 detail="The task decision is not a node of this chain",
             )
-
-    target_node = db.query(Decision).filter(
-        Decision.id == decision_id
-    ).first()
 
     if not target_node or target_node.teacher_status != "APPROVED":
         raise HTTPException(
             status_code=400,
             detail="Tasks can only be added to an approved decision",
         )
+    _require_confirmed(target_node)
 
     task = Commitment(
         project_id=chain.project_id,
         chain_id=chain.id,
-        decision_id=decision_id,
+        decision_id=target_node.id,
         owner=request.owner.strip(),
         description=request.description.strip(),
         due_date=request.due_date,
@@ -636,17 +633,22 @@ def get_chain_execution(
         if task.state == "BLOCKED":
             checks.append({
                 "type": "blocked",
+                "task_id": task.id,
                 "message": (
                     f"'{task.description}' ({task.owner}) is blocked by "
                     + ", ".join(task.blocked_by)
                 ),
             })
-        elif task.status == "IN_PROGRESS" and task.waiting_on:
+        # DONE is terminal, but its prerequisites can still be unfinished.
+        unfinished = task.waiting_on + task.blocked_by
+        if task.status in {"IN_PROGRESS", "COMPLETED"} and unfinished:
+            action = "completed" if task.status == "COMPLETED" else "started"
             checks.append({
                 "type": "out_of_order",
+                "task_id": task.id,
                 "message": (
-                    f"'{task.description}' ({task.owner}) started before "
-                    + ", ".join(task.waiting_on)
+                    f"'{task.description}' ({task.owner}) {action} before "
+                    + ", ".join(unfinished)
                     + " finished"
                 ),
             })
@@ -690,6 +692,7 @@ def add_dependency(chain_id: int, request: DependencyCreate, db: Session = Depen
     decision = db.get(Decision, predecessor.decision_id)
     if not decision or decision.teacher_status != "APPROVED":
         raise HTTPException(400, "Dependencies require an approved decision")
+    _require_confirmed(decision)
     ids = {row.id for row in db.query(Commitment).filter(
         Commitment.chain_id == chain_id, Commitment.decision_id == decision.id
     ).all()}
