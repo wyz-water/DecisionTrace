@@ -4,8 +4,8 @@
 Two student groups, three weeks of activity, every state covered:
 
 Project 1 — the DecisionTrace team itself:
-- chain evolution (PostgreSQL approved & executing -> SQLite revision
-  awaiting the supervisor's choice — the selection demo),
+- chain evolution (PostgreSQL approved & executing, SQLite revision
+  rejected — the selection demo),
 - a held chain with a supervisor annotation,
 - a submitted chain awaiting a decision,
 - two draft chains (EN + a Chinese one demonstrating CN extraction),
@@ -18,11 +18,11 @@ per-group dashboard shows both teams.
 Usage:  python seed_demo.py   (from the backend directory)
 Also refreshes decisiontrace.pristine.db so future demos start here.
 """
+from contextlib import closing
 import shutil
 import sqlite3
 
-DATABASE = "decisiontrace.db"
-PRISTINE = "decisiontrace.pristine.db"
+from app.database import DATABASE_PATH
 
 T = lambda s: s  # ISO strings as-is
 
@@ -31,19 +31,16 @@ def wipe(conn):
     tables = [
         "chain_annotations", "chain_comments", "chains",
         "decision_history", "commitment_history",
-        "dependencies", "commitments", "candidates",
-"decisions", "discussions",
+        "dependencies", "commitments", "decisions",
+        "candidates", "discussions",
     ]
     for table in tables:
         conn.execute("DELETE FROM {0}".format(table))
     conn.execute("DELETE FROM projects")
 
 
-def build():
-    import app.main  # registers/creates tables and applies additive migrations
-    conn = sqlite3.connect(DATABASE)
-    wipe(conn)
-
+def populate(conn):
+    """Insert the demo rows into an empty database."""
     def insert(table, **values):
         columns = ", ".join(values)
         marks = ", ".join("?" for _ in values)
@@ -175,9 +172,9 @@ def build():
         (3, 3, "Bob", "What about the ops cost of Redis?", "2026-11-10T10:00:00+08:00"),
         (3, 3, "Dora", "Managed Redis keeps it low, and we cache heavily.", "2026-11-10T10:15:00+08:00"),
         (3, 3, "Bob", "OK — but let us document the cache invalidation rules.", "2026-11-10T10:20:00+08:00"),
-        (4, 4, "Eve", "Utility classes everywhere look messy.", "2026-11-13T14:20:00+08:00"),
-        (4, 4, "Alice", "It ships fast — we can refactor the CSS later.", "2026-11-13T14:30:00+08:00"),
-        (5, 5, "Carol", "Refresh tokens add complexity — do we need them?", "2026-11-13T15:00:00+08:00"),
+        (4, 5, "Eve", "Utility classes everywhere look messy.", "2026-11-13T14:20:00+08:00"),
+        (4, 5, "Alice", "It ships fast — we can refactor the CSS later.", "2026-11-13T14:30:00+08:00"),
+        (5, 6, "Carol", "Refresh tokens add complexity — do we need them?", "2026-11-13T15:00:00+08:00"),
         (6, 10, "李静", "规则先跑,LLM 只在配置了密钥时启用,这样演示永远可用。", "2026-11-17T10:20:00+08:00"),
         (6, 11, "李静", "每条记录都锚定原文句子,追溯才站得住。", "2026-11-17T10:25:00+08:00"),
     ]
@@ -344,10 +341,16 @@ def build():
         changed_at=T("2026-11-15T10:00:00+08:00"),
     )
 
-    conn.commit()
-    conn.close()
 
-    shutil.copyfile(DATABASE, PRISTINE)
+def build():
+    from app.main import initialize_database
+
+    initialize_database()
+    with closing(sqlite3.connect(DATABASE_PATH)) as conn, conn:
+        wipe(conn)
+        populate(conn)
+
+    shutil.copyfile(DATABASE_PATH, DATABASE_PATH.with_suffix(".pristine.db"))
     print("full demo dataset rebuilt; pristine backup refreshed")
 
 

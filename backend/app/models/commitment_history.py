@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime
 
@@ -34,5 +34,6 @@ class CommitmentHistory(Base):
     changed_at = Column(
         DateTime,
         nullable=False,
-        default=datetime.utcnow
+        # Preserve the existing naive UTC format for stored history.
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None)
     )

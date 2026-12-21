@@ -29,7 +29,8 @@ for (const state of ["DONE","READY","WAITING","BLOCKED","CYCLIC","unknown"])
   required.add("execution.readiness."+state);
 for (const type of ["DECISION","COMMITMENT","DEPENDENCY","ARGUMENT"]) required.add("candidates.type."+type);
 for (const type of ["cycle","blocked","out_of_order"]) required.add("execution.check."+type);
-for (const error of ["Dependency would create a cycle","Dependency already exists","Submit the chain before giving a verdict","Approved decision chains are locked"])
+for (const error of ["Dependency would create a cycle","Dependency already exists","Submit the chain before giving a verdict","Approved decision chains are locked",
+  "Project still has legacy records", "Only confirmed decisions can be approved or executed"])
   required.add("errors."+error);
 const keys = Object.keys(en).sort();
 assert.deepEqual(keys,Object.keys(zh).sort(),"Locale key sets differ");

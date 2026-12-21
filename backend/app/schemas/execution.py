@@ -27,6 +27,7 @@ class ExecutionTask(BaseModel):
 class ExecutionCheck(BaseModel):
     type: str  # "cycle" | "blocked" | "out_of_order"
     message: str
+    task_id: int | None = None
 
 
 class ExecutionEdge(BaseModel):

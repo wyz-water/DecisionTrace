@@ -50,8 +50,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [editingDecision, setEditingDecision] = useState(false);
-  const [decisionDraft, setDecisionDraft] = useState({});
+  const [decisionDraft, setDecisionDraft] = useState(null);
   const [updatingDecision, setUpdatingDecision] = useState(false);
   const [decisionError, setDecisionError] = useState("");
 
@@ -111,6 +110,9 @@ function App() {
     visibleDecisions[0] ??
     null;
   const decisionId = visibleDecision?.id ?? null;
+  // A refresh can remove the selected decision while its editor is open.
+  const editingDecision =
+    decisionDraft?.id === decisionId && decisionDraft?.projectId === projectId;
 
   function supervisorStatusLabel(decision) {
     if (decision.teacher_status === "PENDING") {
@@ -168,6 +170,17 @@ function App() {
     refreshTick
   );
 
+  function activateProject(nextProject) {
+    const nextId = nextProject?.id ?? null;
+    if (activeProjectIdRef.current !== nextId) {
+      setDecisionDraft(null);
+      setDecisions([]);
+      setDecisionId(null);
+    }
+    activeProjectIdRef.current = nextId;
+    setProject(nextProject);
+  }
+
   async function loadDashboard(keepSelected = null, preferProjectId = null) {
     const requestId = ++dashboardRequestRef.current;
 
@@ -191,8 +204,7 @@ function App() {
       setProjects(projects);
 
       if (projects.length === 0) {
-        activeProjectIdRef.current = null;
-        setProject(null);
+        activateProject(null);
         setError(t("app.noProjects"));
         return false;
       }
@@ -224,8 +236,7 @@ function App() {
         return false;
       }
 
-      activeProjectIdRef.current = activeProject.id;
-      setProject(activeProject);
+      activateProject(activeProject);
       setDecisions(decisionsData);
       const eligible = decisionsData.filter(
         (item) => item.teacher_status !== "APPROVED" &&
@@ -268,8 +279,7 @@ function App() {
       "decisiontrace.activeProjectId",
       String(nextProject.id)
     );
-    activeProjectIdRef.current = nextProject.id;
-    setProject(nextProject);
+    activateProject(nextProject);
     loadDashboard(null, nextProject.id);
   }
 
@@ -291,8 +301,7 @@ function App() {
       "decisiontrace.activeProjectId",
       String(created.id)
     );
-    activeProjectIdRef.current = created.id;
-    setProject(created);
+    activateProject(created);
     await loadDashboard(null, created.id);
   }
 
@@ -310,8 +319,7 @@ function App() {
     // "last picked" project, or the loader would try to resurrect it.
     if (project?.id === targetProject.id) {
       window.localStorage.removeItem("decisiontrace.activeProjectId");
-      activeProjectIdRef.current = null;
-      setProject(null);
+      activateProject(null);
       await loadDashboard();
     } else {
       await loadDashboard(null, project?.id ?? null);
@@ -349,7 +357,7 @@ function App() {
 
       if (refreshed && activeProjectIdRef.current === created.project_id) {
         setDecisionId(created.id);
-        setEditingDecision(false);
+        setDecisionDraft(null);
       }
     }
 
@@ -383,13 +391,15 @@ function App() {
       // Decisions change elsewhere (the supervisor approving a node
       // overrules the chain's other points), so refresh the list when
       // a view is (re)entered.
+      if (projectId == null) return;
       try {
         const response = await fetch(
           `${API_URL}/decisions?project_id=${projectId}`
         );
 
         if (response.ok) {
-          setDecisions(await response.json());
+          const data = await response.json();
+          if (activeProjectIdRef.current === projectId) setDecisions(data);
         }
       } catch {
         // Keep the stale list on network trouble.
@@ -411,6 +421,8 @@ function App() {
     }
 
     setDecisionDraft({
+      id: decision.id,
+      projectId: decision.project_id,
       title: decision.title,
       rationale: decision.rationale ?? "",
       status: decision.status,
@@ -418,13 +430,12 @@ function App() {
       decidedBy: decision.decided_by ?? "",
     });
     setDecisionError("");
-    setEditingDecision(true);
   }
 
   async function saveDecision() {
     const decision = visibleDecision;
 
-    if (!decision) {
+    if (!decision || !editingDecision || updatingDecision) {
       return;
     }
 
@@ -482,7 +493,7 @@ function App() {
     setDecisionError("");
 
     try {
-      const response = await fetch(`${API_URL}/decisions/${decisionId}`, {
+      const response = await fetch(`${API_URL}/decisions/${decisionDraft.id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -495,11 +506,14 @@ function App() {
         throw new Error(data.detail || "Failed to update decision");
       }
 
-      setEditingDecision(false);
-
-      await reloadData();
+      if (activeProjectIdRef.current === decisionDraft.projectId) {
+        setDecisionDraft(null);
+        await reloadData();
+      }
     } catch (err) {
-      setDecisionError(te(err.message) || t("decisions.failedUpdate"));
+      if (activeProjectIdRef.current === decisionDraft.projectId) {
+        setDecisionError(te(err.message) || t("decisions.failedUpdate"));
+      }
     } finally {
       setUpdatingDecision(false);
     }
@@ -510,6 +524,8 @@ function App() {
   }
 
   const pendingTotal = pendingCandidates.total;
+  // Reload the supervisor's groups when projects are added or removed.
+  const projectListKey = projects.map((item) => item.id).join(",");
 
   return (
     <div className="app">
@@ -565,15 +581,16 @@ function App() {
             key={projectId}
             projectId={projectId}
             decisions={decisions}
+            decisionNumber={decisionNumber}
           />
         )}
 
         {view === "teacher-awaiting" && (
-          <TeacherDashboard section="awaiting" />
+          <TeacherDashboard key={projectListKey} section="awaiting" />
         )}
 
         {view === "teacher-progress" && (
-          <TeacherDashboard section="progress" />
+          <TeacherDashboard key={projectListKey} section="progress" />
         )}
 
         {view === "execute-decisions" && (
@@ -581,15 +598,15 @@ function App() {
         )}
 
         {view === "execute-tasks" && (
-          <ExecutePanel projectId={projectId} section="tasks" />
+          <ExecutePanel key={projectId} projectId={projectId} section="tasks" />
         )}
 
         {view === "execute-graph" && (
-          <ExecutePanel projectId={projectId} section="graph" />
+          <ExecutePanel key={projectId} projectId={projectId} section="graph" />
         )}
 
         {view === "execute-problems" && (
-          <ExecutePanel projectId={projectId} section="problems" />
+          <ExecutePanel key={projectId} projectId={projectId} section="problems" />
         )}
 
         {view === "decisions" && (
@@ -607,7 +624,11 @@ function App() {
                       item.id === visibleDecision?.id ? "is-selected" : ""
                     }`}
                     key={item.id}
-                    onClick={() => setDecisionId(item.id)}
+                    aria-disabled={editingDecision}
+                    style={editingDecision ? { cursor: "not-allowed" } : undefined}
+                    onClick={
+                      editingDecision ? undefined : () => setDecisionId(item.id)
+                    }
                   >
                     <span className="chain-status-chip">
                       {supervisorStatusLabel(item)}
@@ -681,6 +702,7 @@ function App() {
                   {visibleDecision && !editingDecision && (
                     <button
                       className="secondary-button"
+                      disabled={updatingDecision}
                       onClick={startDecisionEdit}
                     >
                       {t("decisions.edit")}
@@ -774,7 +796,8 @@ function App() {
 
                     <button
                       className="secondary-button"
-                      onClick={() => setEditingDecision(false)}
+                      disabled={updatingDecision}
+                      onClick={() => setDecisionDraft(null)}
                     >
                       {t("common.cancel")}
                     </button>
@@ -905,7 +928,7 @@ function App() {
         )}
 
         {view === "intake" && (
-          <section className="section-block">
+          <section className="section-block" key={projectId}>
             <DiscussionsPanel
               page={discussions}
               projectId={project?.id}
@@ -913,7 +936,6 @@ function App() {
             />
 
             <CandidatesPanel
-              key={projectId}
               projectId={projectId}
               pending={pendingCandidates}
               reviewed={reviewedCandidates}

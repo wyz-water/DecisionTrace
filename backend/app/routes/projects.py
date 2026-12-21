@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import column, inspect, select, table
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -20,6 +21,8 @@ router = APIRouter(
     prefix="/projects",
     tags=["Projects"]
 )
+
+
 @router.post(
     "",
     response_model=ProjectResponse
@@ -50,3 +53,41 @@ def get_projects(
     return db.query(Project).all()
 
 
+@router.delete("/{project_id}", response_model=ProjectResponse)
+def delete_project(project_id: int, db: Session = Depends(get_db)):
+    project = db.get(Project, project_id)
+    if project is None:
+        raise HTTPException(404, "Project not found")
+
+    # Older databases may contain history no longer managed by this prototype.
+    # Do not silently discard it or leave it attached to a reusable project ID.
+    existing = inspect(db.connection()).get_table_names()
+    for name in ("snapshots", "arguments", "decision_dependencies"):
+        if name not in existing:
+            continue
+        legacy = table(name, column("project_id"))
+        records = select(legacy.c.project_id).where(legacy.c.project_id == project_id)
+        if db.scalar(records.limit(1)) is not None:
+            raise HTTPException(409, "Project still has legacy records")
+
+    # Delete children before their parents in one transaction. The history
+    # tables and comments have no project_id, so scope them via their parent.
+    chains = select(Chain.id).where(Chain.project_id == project_id)
+    decisions = select(Decision.id).where(Decision.project_id == project_id)
+    tasks = select(Commitment.id).where(Commitment.project_id == project_id)
+    for model, parent, ids in (
+        (ChainAnnotation, ChainAnnotation.chain_id, chains),
+        (ChainComment, ChainComment.chain_id, chains),
+        (DecisionHistory, DecisionHistory.decision_id, decisions),
+        (CommitmentHistory, CommitmentHistory.commitment_id, tasks),
+    ):
+        db.query(model).filter(parent.in_(ids)).delete(synchronize_session=False)
+
+    for model in (Dependency, Commitment, Decision, Chain, Candidate, Discussion):
+        db.query(model).filter(model.project_id == project_id).delete(
+            synchronize_session=False
+        )
+
+    db.delete(project)
+    db.commit()
+    return project
