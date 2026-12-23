@@ -1,5 +1,8 @@
 # Agentic development reflection
 
+**Version note (V7):** historical checks in this document refer to `5d1edab` or earlier. Latest archive `c37b0b9` was retested separately: 66/66 backend, 9/9 targeted, 292 matched and 265 required locale keys; E15–E17 outcomes reproduced. See [E18](15-v7-final-verification.md). No fresh browser, build, R01 or user study.
+
+
 This revision was produced through an AI-assisted repository review and implementation session. The team must review and accept the changes before attributing them as team-authored work.
 
 ## Actual workflow in this revision
@@ -22,3 +25,8 @@ The existing graph and API design made targeted refinement more effective than a
 ## Suggested future harness
 
 For each task: record requirement and expected invariant, isolate the change, inspect the diff, run `python -m unittest discover -s tests -v`, run frontend build/lint, replay the frozen corpus, and require team review before merge. Preserve failing tests and raw output; never replace a failed experiment with fabricated success. A full automated CI agent or autonomous harness was not implemented.
+
+
+## Final reflection and subsequent evidence
+
+The preceding table describes the earlier AI-assisted session, not the current status. Historical team execution subsequently produced R01, browser acceptance, U01 regression, local build/lint and a demo. The earlier E14 archive independently passes 56 backend tests, nine targeted direct-route checks and static localisation. No new model or browser run was performed. The important lesson from defence is to establish the problem and alternatives before implementation or experiments. The synthetic corpus was useful for narrow diagnostics but did not validate the main design value. E13 reproduces known defects and E14 verifies their resolution; neither establishes user benefit. See `12-design-rationale-post-defence.md`.

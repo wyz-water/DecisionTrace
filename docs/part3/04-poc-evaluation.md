@@ -1,5 +1,8 @@
 # PoC evaluation
 
+**Version note (V7):** historical checks in this document refer to `5d1edab` or earlier. Latest archive `c37b0b9` was retested separately: 66/66 backend, 9/9 targeted, 292 matched and 265 required locale keys; E15–E17 outcomes reproduced. See [E18](15-v7-final-verification.md). No fresh browser, build, R01 or user study.
+
+
 ## 1. Evaluation scope and evidence level
 
 The initial extraction experiment is a preliminary engineering PoC. It is distinct from the completed controlled scenario extraction evaluation in Section 3. The 20 discussions in `eval/fixtures/synthetic.json` are constructed development examples, including explicit decisions, collective/named makers, Chinese reasons, negatives and non-decisions. They are not real meeting transcripts and were not independently double annotated. The fixtures were designed with known failure cases; they do not establish generalization. Both extractors were scored using the same revised scoring harness against the same frozen fixture bytes (SHA-256 stored in the run reports).
@@ -320,3 +323,12 @@ Section 3, with their respective original evidence directories. All 12
 original checklist items have passing evidence across these runs. A formal
 human-efficiency experiment and fresh-discussion comparison are not established
 by the supplied evidence.
+
+
+## 5. Post-defence evidence scope and final-source retest
+
+The archived A/B reproduction and final-source C retest are described in `04-poc-evaluation-addendum.md` and `12-design-rationale-post-defence.md`. C passes the same nine cases and its own 56 backend tests; no new external-model or user experiment. Existing results are auxiliary technical and implementation evidence, not measured superiority over alternative designs. See `evidence/final-source-verification/`.
+
+## 6. V6 alternative-design PoCs and consistency audit
+
+See `13-design-alternative-poc-EN.md` (and the CN counterpart) for the three new comparisons, rationale and implications. Re-execution reproduced the entire recorded result JSON. The rule-development rerun also reproduces the detection and field metrics. Its Git archive fixture uses CRLF; normalising CRLF to LF reproduces the historical SHA-256. Keep the original files and do not confuse this with the untracked R01 frozen workspace. See `14-final-consistency-audit.md` for current scope and raw rerun outputs.

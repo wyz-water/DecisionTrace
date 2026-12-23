@@ -1,0 +1,23 @@
+{
+  "tested_source_revision": "c37b0b98acdbdc507fbd420b7691df0771e3cc16",
+  "supplied_archive_name": "DecisionTrace-main (2).zip",
+  "supplied_archive_sha256": "79cd86a88816e15c599bba8572754a9a48348a710a92cef4f21e62186ceffdf6",
+  "normalized_archive_sha256": "0c6b8402a090c1e36b24e5460af0a119cac9389cfed4f7011a3231f051da00b3",
+  "previous_source_revision": "5d1edab9879a0deb99d006cb750a2bf6061801c4",
+  "environment": {
+    "commit": "c37b0b98acdbdc507fbd420b7691df0771e3cc16",
+    "archive_sha256": "0c6b8402a090c1e36b24e5460af0a119cac9389cfed4f7011a3231f051da00b3",
+    "python": "3.13.5",
+    "sqlalchemy": "2.0.50",
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "fixtures": "C17/C26 content paraphrases plus explicitly hypothetical engineering operations; no participant study or real meeting transcript",
+    "scope": "direct backend route calls with isolated in-memory SQLite; graph service calls; prototype alternatives; no source modifications or API/network"
+  },
+  "backend_tests": "66/66",
+  "targeted_direct_route_cases": "9/9",
+  "locale_matched": 292,
+  "locale_required": 265,
+  "poc_observations_match_historical_excluding_manifest": true,
+  "scope": "Isolated archive copy. No new source patch, external model call, browser/build/lint, or user study."
+}

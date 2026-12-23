@@ -1,5 +1,8 @@
 # Refined design
 
+**Version note (V7):** historical checks in this document refer to `5d1edab` or earlier. Latest archive `c37b0b9` was retested separately: 66/66 backend, 9/9 targeted, 292 matched and 265 required locale keys; E15–E17 outcomes reproduced. See [E18](15-v7-final-verification.md). No fresh browser, build, R01 or user study.
+
+
 This document updates the Part II design in `../design/architecture.md`, `data-model.md`, `api-spec.md` and `requirements-changelog.md`. Those documents remain the historical baseline. This describes the actual revised prototype, not an assertion that the production system has been built.
 
 ## 1. Logical architecture
@@ -122,3 +125,12 @@ The SQLite migration is additive and nullable. Existing rows retain NULL where o
 ## 9. Quality attributes
 
 Integrity and traceability have been strengthened at the application layer. Performance is not established beyond small fixtures; filtering candidate JSON before paging loads the matched collection and may not scale. Availability is improved by optional rule fallback, but model outages and timeout behavior need real testing. Security is still a production blocker: identity, project authorization, concurrent mutation, and audit actors remain unverified. The development build is intended for a trusted single-machine demonstration.
+
+
+## 10. Post-defence rationale and source verification
+
+See `12-design-rationale-post-defence.md` for continuity from the initial concept, rejected alternatives, scope losses and rationale. Final archive 5d1edab was tested without modifying source: 56 backend tests and nine targeted checks passed. The default approved-node query uses first(); the sequential gate is not a concurrent uniqueness guarantee. The submitted_at field is chain-level, not an immutable per-version snapshot. Evidence: `evidence/final-source-verification/`.
+
+## 11. V6 design comparisons and current scope
+
+Versioned log and chain both express the tested trace relations. The current chain stays for integration and scope reasons, not demonstrated superiority. Submission remains live and chain-level; the experimental content guard is not merged. Explicit prerequisites are required for non-linear dependency cases; a prerequisite list is an equivalent representation, while graph visualisation is optional. Graph checks report readiness/order violations, rather than preventing every premature task status update. See E15–E17 in `13-design-alternative-poc-EN.md`.

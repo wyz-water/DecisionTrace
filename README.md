@@ -4,7 +4,7 @@ An AI decision analyst for course projects: **one supervisor, many
 student groups**. Students paste their meeting discussions, the system
 extracts decisions for human review, discussions grow into decision
 chains, the supervisor approves a decision point per chain, and only
-then does execution start — tasks, topological order, and AI checks.
+then does execution start — tasks, topological order, and deterministic dependency checks.
 
 ## The Model
 
@@ -18,7 +18,7 @@ Decisions ──→ Decision chains ──submit──→ Awaiting decision
     revisions as new nodes)   approve / hold / reject a point)
                                         Approved point
                                               ↓
-Execution (tasks, topological order, AI checks)
+Execution (tasks, topological order, deterministic dependency checks)
         ←──── supervisor watches read-only, per group ────
 ```
 
@@ -33,8 +33,7 @@ Key rules:
   Deleting a project removes its records. If the project still has legacy
   snapshots, arguments or decision dependencies, deletion returns HTTP 409.
 - **The AI proposes, humans confirm.** Extraction (rule engine first,
-  optional LLM path) yields candidates with the exact source sentence;
-  nothing is written without the human gate.
+  optional LLM path) stores proposed candidates and a source span; only human confirmation creates a formal extracted decision. Span membership does not establish the semantic correctness of every field.
 - **Everything derived is computed, never stored** — chain status,
   node states (waiting/ready/blocked), topological order, checks.
 - **Numbers are project-scoped.** Chains are `#1..#N`, chain points
@@ -50,7 +49,7 @@ EXECUTE      Decision list · Tasks & commitments · Execution order · Problems
 
 ## Part III revision
 
-This is an AI-assisted Part III working revision, not a claim that all course submission tasks are complete. See [the nine-artifact index](docs/part3/README.md) and [PoC evidence](docs/part3/04-poc-evaluation.md). Part I and Part II documents are retained unchanged as historical baselines.
+This is the V7 course-project revision. The local prototype and technical evaluation are complete within the stated scope; production and user-value studies remain open. See [the nine-artifact index](docs/part3/README.md) and [PoC evidence](docs/part3/04-poc-evaluation.md). Part I and Part II documents are retained unchanged as historical baselines.
 
 ### Stack and local run
 
@@ -126,7 +125,7 @@ $env:DECISIONTRACE_EXTRACTION_MODE = "llm"
 $env:DEEPSEEK_API_KEY = "your-key"
 ```
 
-Do not commit keys or private discussion data. The server falls back to rules on LLM failure and marks the actual extraction backend on new candidates. Model calls were not executed during this revision. `backend/.env.example` is documentation for process variables; merely copying it does not load it automatically.
+Do not commit keys or private discussion data. The server falls back to rules on LLM failure and marks the actual extraction backend on new candidates. Historical R01 compared extraction on fictional scenarios; the V7 final-source audit did not repeat external model calls. `backend/.env.example` is documentation for process variables; merely copying it does not load it automatically.
 
 ### Verification and PoC
 
@@ -136,7 +135,7 @@ From `backend/` with the environment activated:
 python -m unittest discover -s tests -v
 ```
 
-The archived Part III run in `eval/runs/backend-tests.txt` records 56 passing tests. The current suite also covers older database upgrades, project and discussion deletion, approval eligibility, execution warnings and demo data integrity.
+The archived Part III run in `eval/runs/backend-tests.txt` records 56 passing tests on an earlier source revision. E18 retested the supplied c37b0b9 archive: 66/66 backend tests, 9/9 targeted cases, 292 matched and 265 required locale keys. All E15–E17 observations reproduce. See [final verification](docs/part3/15-v7-final-verification.md). The current suite also covers older database upgrades, project and discussion deletion, approval eligibility, execution warnings and demo data integrity.
 
 From project root, with the backend environment activated:
 
@@ -152,7 +151,11 @@ The included 20 fixtures are synthetic, not the independent real-meeting corpus 
 - [Part III index](docs/part3/README.md): nine assignment artifacts, including actual preliminary PoC evidence, roadmap, risks and AI reflections.
 - Part II: `docs/design/` (historical design baseline).
 - Part I: `docs/SRS/`.
-- Presentation outline: `presentation/outline.md`; final slides and actual recorded fallback demo still need to be made.
+- Presentation outline: `presentation/outline.md`; a historical real-browser recording and revised V7 slides are submitted separately. See `presentation/feedback.md`.
 - Original instructor demo script: `docs/demo-script.md`.
 
-Final repository URL: **team to insert after reviewing and pushing this revision**. No deployed application or trial account is included. Finish the real pilot, browser validation, member contribution confirmation, class feedback, slides and recorded demo before final submission.
+Repository: https://github.com/wyz-water/DecisionTrace . The tested archive is c37b0b9, not a claim about any later remote changes. Word and PPT are delivered separately. No shared deployment or trial account is claimed.
+
+## Current design boundary
+
+Submission is chain-level live review, not an immutable version snapshot. The experimental E16 guard is not merged. Dependency warnings remain advisory; they do not enforce all task status transitions. Historical browser/build records and R01 are not new runs. See [the V7 verification](docs/part3/15-v7-final-verification.md).
