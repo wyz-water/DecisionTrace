@@ -1,18 +1,19 @@
-# Progress toward the production system
+# Progress toward production
 
-## Current state
+**Version note (V7):** historical checks in this document refer to `5d1edab` or earlier. Latest archive `c37b0b9` was retested separately: 66/66 backend, 9/9 targeted, 292 matched and 265 required locale keys; E15–E17 outcomes reproduced. See [E18](15-v7-final-verification.md). No fresh browser, build, R01 or user study.
 
-Local prototype: discussion ingestion, extraction, human review, chain submission and approval, task/dependency editing, computed execution monitoring, backend regression tests and preliminary extraction PoC. There is no production deployment.
 
-| Priority | Work package | Acceptance criterion | Dependency |
-|---|---|---|---|
-| P0 | Complete browser verification | Local build/lint reported passed; student creates dependency and supervisor observes read-only board | Browser acceptance checklist |
-| P0 | Independent evaluation | Frozen controlled scenario corpus, double annotation, raw runs, timed experiments, conclusions | Scenario labeling and participant sessions |
-| P0 | Identity and authorization | Authenticated users; per-project membership; only supervisors can issue verdicts; negative API tests | User/role model and consent |
-| P0 | Concurrent data integrity | At most one approved node; unique edges; no cycle on concurrent writes | DB transaction/locking design, concurrency tests |
-| P1 | Audit completeness | Authenticated reviewer and supervisor identities; immutable events | Identity |
-| P1 | Operations | Reproducible deploy, HTTPS, environment configuration, backups/restore, logs and secrets management | Authorization and migrations |
-| P1 | Load testing | Agreed latency targets, bounded query costs and task graph stress tests | Representative scale |
-| P2 | User trial and refinement | Feedback from multiple student groups, real-meeting validation, measured usability, accessibility improvements | Safe deployed pilot |
+Completed: local prototype, design rationale, archived A/B reproduction, historical browser acceptance and targeted localisation correction, E14 verification (56/56 and 9/9) and E18 final-archive verification (66/66 and 9/9, 292/265 locale keys). See the evidence directories. No production service exists.
 
-Suggested sequencing: first complete acceptance and evaluation on localhost; next implement security and transactional guarantees; then deploy a restricted pilot. PostgreSQL, a reverse proxy and explicit versioned migrations should be assessed against SQLite before any multi-user rollout. The production architecture is a target, not a claim of completion.
+| Priority | Why / next step | Acceptance evidence |
+|---|---|---|
+| P0 before shared use | Identity, roles and project access | Authentication and negative permission tests |
+| P0 before multi-user use | Atomic verdict and edge writes; uniqueness and concurrency | Concurrent mutation and integrity tests |
+| P1 | Controlled reopen and version-specific submission snapshot if required | Explicit revision rules and boundary cases |
+| P1 | Compare a strong decision log and optional review; examine equal-quality record effort if continuing | Actual comparable evidence, not assumed benefit |
+| P1 | Backup, restore, privacy and operations | Restore drill, consent controls, secure deployment |
+| P2 | Database migration and scale | Representative load and migration tests |
+
+Avoid feature expansion until the need is justified. Keep the local prototype in a trusted environment; defer deployment until security and operational prerequisites are met.
+
+V6 E15/E17 establish equivalence in the specified technical cases, not user effects. E16 compares a stricter proposed submission semantics with the existing live semantics. If the team later selects fixed submission, implement persistent manifests and atomic validation before claiming the new policy. Until then retain the live semantics.

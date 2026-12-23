@@ -1,19 +1,21 @@
-# Open issues and risks
+# Open issues and risks — final revision
 
-| Risk | Status | Impact / mitigation |
-|---|---|---|
-| No authentication or project-level access control | OPEN — production blocker | Local trusted demo only; add RBAC and negative authorization tests |
-| Concurrent approvals or edges | OPEN — production blocker | Application guards are sequential; add transactional constraints and concurrency tests |
-| Decision-maker precision below 80% | OPEN | 70% on synthetic set; study collective and conditional language; validate the separate controlled scenario corpus |
-| LLM output entails unsupported claims despite grounded span | OPEN | Source validation is necessary but insufficient; use review and real model evaluation |
-| LLM network, privacy and cost | OPEN | Default rules, explicit opt-in; consent and budget before sending real text |
-| Historical audit fields unavailable | PARTIAL | Old rows remain null; new timestamps and candidate links preserved; actor attribution pending |
-| Dynamic dependencies absent | IMPLEMENTED / UI verification pending | API tests pass; local build/lint reported passed; full browser interaction remains unverified |
-| Approval bypass and locked-node edits | FIXED in sequential API tests | Concurrent behavior remains open |
-| JSON person filter scales poorly | OPEN | Correct paging first, normalize maker field/index if scale requires |
-| Graph traversal cost at scale | OPEN | Benchmark dense and long DAGs; consider efficient cycle/read algorithms |
-| Completed task reopening | POLICY LIMIT | Terminal status; design controlled reopen if needed |
-| Historical meeting records unavailable; scenario external validity | LIMITATION / EVALUATION OPEN | Use declared fictional scenarios with independent human labels; collect actual review timings; real-meeting validation remains future work |
-| Frontend build and lint | LOCAL PASS REPORTED | Team reported successful checks after patch; retain logs and complete browser workflow |
-| Public deployment and backup | OPEN | Deployment not required if unavailable; document local run, never expose without auth |
-| Class feedback, final slides/video, team contributions | OPEN — submission gap | Record actual team review, prepare demo and integrate feedback |
+| Risk | Status and consequence |
+|---|---|
+| No authentication or project authorisation | Production blocker; role views are not security boundaries |
+| Concurrent verdicts/dependencies | Sequential checks pass; atomicity and uniqueness remain unverified |
+| Chain submission/locking | Gate is chain-level; immutable per-version snapshot and controlled reopening not implemented |
+| Strict approval burden | Need for mandatory review not validated; retain log/advisory alternatives |
+| Synthetic extraction evidence | R01 completed, but no real-meeting validity; exact matching and post-hoc agreement revision limit claims |
+| Efficiency and review benefits | Formal quality-matched studies not completed |
+| External model/grounding | Possible unsupported outputs, privacy, cost; keep human review and offline default |
+| Provenance | Legacy nullable fields and unverified actors; no fabricated history |
+| Frontend and performance | Historical browser regression/build evidence exists; final static localisation passes; no fresh full browser or load test |
+| Database cleanup | Final passing backend suite reports SQLite connection ResourceWarning; investigate cleanup |
+| Raw evidence retention | Full frozen workspace not tracked in source archive; preserve original local records |
+
+Final sequential backend and targeted verification passed; those tests do not remove production or user-value risks.
+
+E16 demonstrates that post-submission editing or appending can still receive a verdict under the implemented live-review semantics. This is not a failure of the existing contract; it is a reason to choose and document an explicit review policy. Source-span membership is not semantic validation of candidate fields. Graph warnings do not enforce every task status transition. See the V6 comparison and consistency audit.
+
+V7 latest verification and PR #50 rationale: `15-v7-final-verification.md`; historical and latest evidence are versioned separately.
