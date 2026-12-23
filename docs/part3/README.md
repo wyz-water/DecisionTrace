@@ -1,18 +1,16 @@
-# Assignment 3 submission index — final revision
+# Assignment 3 submission index
 
-| Artifact | Location | Current evidence/status |
+| Required artifact | Location | Status |
 |---|---|---|
-| Summary | 01-summary.md | Updated after defence |
-| Refined design | 02-refined-design.md; 12-design-rationale-post-defence.md | Architecture, implementation delta, rationale and alternatives |
-| Prototype | 03-prototype-and-scope.md; root README and source | Local prototype, final archive verified |
-| PoC/evaluation | 04-poc-evaluation.md; 04-poc-evaluation-addendum.md; 10-controlled-evaluation-protocol.md; 12-design-rationale-post-defence.md; 13-design-alternative-poc-EN.md; 13-design-alternative-poc-CN.md | Technical validation, auxiliary extraction and three design-alternative PoCs completed; user-value/efficiency not established |
-| Production progress | 05-production-roadmap.md | Local prototype; production risks open |
-| Agentic development | 06-agentic-development.md | Historical iterations and final checks |
-| Open issues | 07-open-issues-and-risks.md | Current limits |
-| AI tools reflection | 08-ai-tools-reflection.md | Critical assessment |
-| Contributions | 09-team-contributions.md | Lead-confirmed 40/20/20/20 |
-| Defence feedback | ../../presentation/feedback.md | Feedback and response; final presentation/demo supplied separately |
+| Summary (~500 words) | 01-summary.md | Draft, update after controlled evaluation |
+| Refined design | 02-refined-design.md | Revised design and change log |
+| Prototype and PoC | 03-prototype-and-scope.md, root README, code | Backend and local build/lint reported passed; browser acceptance pending |
+| PoC evaluation | 04-poc-evaluation.md, 10-controlled-evaluation-protocol.md, eval/controlled_pilot/, eval/runs | Development PoC executed; controlled annotation and experiments pending |
+| Production progress | 05-production-roadmap.md | Draft roadmap |
+| Agentic development reflection | 06-agentic-development.md | Actual AI session and pending human review |
+| Open issues and risks | 07-open-issues-and-risks.md | Updated |
+| AI tools reflection | 08-ai-tools-reflection.md | Draft |
+| Team contributions | 09-team-contributions.md | Team must complete |
+| Presentation/demo | ../../presentation/outline.md | Outline; slides and recorded video pending |
 
-Final-source retest evidence: `evidence/final-source-verification/`. Historical browser and R01 records are retained. A/B archived reproduction is separate from the final-source retest. The final report is delivered separately in Word. The full controlled-workspace raw artifacts are not tracked; retain the team's local originals if requested. Final submission deadline: 1 January 2027, 19:00 (Assignment 3). No production deployment or completed user-effectiveness study is claimed.
-
-Final V6 consistency audit: `14-final-consistency-audit.md`; rerun outputs: `evidence/final-consistency-audit/`. This overlay supersedes both separate V5 and V6 document overlays; historical baseline and raw evidence remain unchanged.
+Final submission: 2027-01-01 19:00, according to Assignment 3. Upload slides and demo video before the assigned class session, and incorporate feedback in final artifacts. Do not submit this archive as if all pending work were complete.

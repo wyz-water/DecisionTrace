@@ -156,15 +156,3 @@ The included 20 fixtures are synthetic, not the independent real-meeting corpus 
 - Original instructor demo script: `docs/demo-script.md`.
 
 Final repository URL: **team to insert after reviewing and pushing this revision**. No deployed application or trial account is included. Finish the real pilot, browser validation, member contribution confirmation, class feedback, slides and recorded demo before final submission.
-
-## Part III - Final Post-Defence Revision (V6)
-
-The final revision focuses on design rationale, alternatives,
-design trade-offs, and comparative PoC evaluation.
-
-- [Design Rationale](docs/part3/12-design-rationale-post-defence.md)
-- [Comparative PoC Evaluation](docs/part3/13-design-alternative-poc-EN.md)
-- [Consistency Audit](docs/part3/14-final-consistency-audit.md)
-
-The recorded audit and PoC results apply to the tested
-source revision 5d1edab. Subsequent changes require verification.
