@@ -1,0 +1,701 @@
+{
+  "trace": {
+    "expected": {
+      "history": [
+        [
+          "V1",
+          "Standalone argument layer",
+          "C17: preserve reasoning with FOR/AGAINST arguments and contested state"
+        ],
+        [
+          "V2",
+          "Node-bound decision chain",
+          "C26: replace separate argument layer with node discussion and supervisor verdicts"
+        ]
+      ],
+      "feedback": [
+        [
+          "V1",
+          "Hypothetical reviewer: clarify trade-off for the first version"
+        ]
+      ],
+      "selected": "V1",
+      "task_links": [
+        [
+          "V1",
+          "Hypothetical implementation task"
+        ]
+      ],
+      "denied_before_selection": true,
+      "denied_wrong_version": true,
+      "created": true
+    },
+    "observations": {
+      "versioned_event_log": {
+        "history": [
+          [
+            "V1",
+            "Standalone argument layer",
+            "C17: preserve reasoning with FOR/AGAINST arguments and contested state"
+          ],
+          [
+            "V2",
+            "Node-bound decision chain",
+            "C26: replace separate argument layer with node discussion and supervisor verdicts"
+          ]
+        ],
+        "feedback": [
+          [
+            "V1",
+            "Hypothetical reviewer: clarify trade-off for the first version"
+          ]
+        ],
+        "selected": "V1",
+        "task_links": [
+          [
+            "V1",
+            "Hypothetical implementation task"
+          ]
+        ],
+        "denied_before_selection": true,
+        "denied_wrong_version": true,
+        "created": true,
+        "events": [
+          {
+            "event": "version",
+            "id": "V1",
+            "title": "Standalone argument layer",
+            "rationale": "C17: preserve reasoning with FOR/AGAINST arguments and contested state"
+          },
+          {
+            "event": "version",
+            "id": "V2",
+            "title": "Node-bound decision chain",
+            "rationale": "C26: replace separate argument layer with node discussion and supervisor verdicts"
+          },
+          {
+            "event": "submit"
+          },
+          {
+            "event": "note",
+            "id": "V1",
+            "text": "Hypothetical reviewer: clarify trade-off for the first version"
+          },
+          {
+            "event": "select",
+            "id": "V1"
+          },
+          {
+            "event": "task",
+            "id": "V1",
+            "text": "Hypothetical implementation task"
+          }
+        ]
+      },
+      "final_chain": {
+        "history": [
+          [
+            "V1",
+            "Standalone argument layer",
+            "C17: preserve reasoning with FOR/AGAINST arguments and contested state"
+          ],
+          [
+            "V2",
+            "Node-bound decision chain",
+            "C26: replace separate argument layer with node discussion and supervisor verdicts"
+          ]
+        ],
+        "feedback": [
+          [
+            "V1",
+            "Hypothetical reviewer: clarify trade-off for the first version"
+          ]
+        ],
+        "selected": "V1",
+        "task_links": [
+          [
+            "V1",
+            "Hypothetical implementation task"
+          ]
+        ],
+        "denied_before_selection": true,
+        "denied_wrong_version": true,
+        "created": true
+      }
+    },
+    "checks": {
+      "versioned_event_log": {
+        "history": true,
+        "feedback": true,
+        "selected": true,
+        "task_links": true,
+        "denied_before_selection": true,
+        "denied_wrong_version": true,
+        "created": true
+      },
+      "final_chain": {
+        "history": true,
+        "feedback": true,
+        "selected": true,
+        "task_links": true,
+        "denied_before_selection": true,
+        "denied_wrong_version": true,
+        "created": true
+      }
+    }
+  },
+  "submission": [
+    {
+      "case": "new_unsubmitted",
+      "expected_under_stronger_requirement": {
+        "approved": false,
+        "task_created": false,
+        "approved_count": 0,
+        "target_matches_submission": false
+      },
+      "live_chain": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": false
+      },
+      "manifest_guard": {
+        "approved": false,
+        "task_created": false,
+        "approved_count": 0,
+        "target_matches_submission": false
+      },
+      "live_matches": false,
+      "guard_matches": true
+    },
+    {
+      "case": "edited_unsubmitted",
+      "expected_under_stronger_requirement": {
+        "approved": false,
+        "task_created": false,
+        "approved_count": 0,
+        "target_matches_submission": false
+      },
+      "live_chain": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": false
+      },
+      "manifest_guard": {
+        "approved": false,
+        "task_created": false,
+        "approved_count": 0,
+        "target_matches_submission": false
+      },
+      "live_matches": false,
+      "guard_matches": true
+    },
+    {
+      "case": "older_unchanged",
+      "expected_under_stronger_requirement": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_chain": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "manifest_guard": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_matches": true,
+      "guard_matches": true
+    },
+    {
+      "case": "new_resubmitted",
+      "expected_under_stronger_requirement": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_chain": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "manifest_guard": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_matches": true,
+      "guard_matches": true
+    },
+    {
+      "case": "edited_resubmitted",
+      "expected_under_stronger_requirement": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_chain": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "manifest_guard": {
+        "approved": true,
+        "task_created": true,
+        "approved_count": 1,
+        "target_matches_submission": true
+      },
+      "live_matches": true,
+      "guard_matches": true
+    },
+    {
+      "case": "note_on_draft",
+      "expected_under_stronger_requirement": {
+        "note_accepted": true,
+        "approved_count": 0
+      },
+      "live_chain": {
+        "note_accepted": true,
+        "approved_count": 0
+      },
+      "manifest_guard": {
+        "note_accepted": true,
+        "approved_count": 0
+      },
+      "live_matches": true,
+      "guard_matches": true
+    }
+  ],
+  "dependencies": [
+    {
+      "case": "independent",
+      "status": {
+        "1": "OPEN",
+        "2": "OPEN",
+        "3": "OPEN"
+      },
+      "edges": [],
+      "rank_order": [
+        1,
+        2,
+        3
+      ],
+      "oracle_valid_orders": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "checklist": {
+        "1": "READY",
+        "2": "READY",
+        "3": "READY"
+      },
+      "rank_only": {
+        "1": "READY",
+        "2": "WAITING",
+        "3": "WAITING"
+      },
+      "actual_graph": {
+        "1": "READY",
+        "2": "READY",
+        "3": "READY"
+      },
+      "topological_order": [
+        1,
+        2,
+        3
+      ],
+      "graph_matches": true,
+      "rank_matches": false,
+      "rank_false_waiting_or_blocked": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "linear",
+      "status": {
+        "1": "OPEN",
+        "2": "OPEN",
+        "3": "OPEN"
+      },
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "rank_order": [
+        1,
+        2,
+        3
+      ],
+      "oracle_valid_orders": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "checklist": {
+        "1": "READY",
+        "2": "WAITING",
+        "3": "WAITING"
+      },
+      "rank_only": {
+        "1": "READY",
+        "2": "WAITING",
+        "3": "WAITING"
+      },
+      "actual_graph": {
+        "1": "READY",
+        "2": "WAITING",
+        "3": "WAITING"
+      },
+      "topological_order": [
+        1,
+        2,
+        3
+      ],
+      "graph_matches": true,
+      "rank_matches": true,
+      "rank_false_waiting_or_blocked": []
+    },
+    {
+      "case": "parallel_after_design",
+      "status": {
+        "1": "COMPLETED",
+        "2": "OPEN",
+        "3": "OPEN"
+      },
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "rank_order": [
+        1,
+        2,
+        3
+      ],
+      "oracle_valid_orders": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "checklist": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "READY"
+      },
+      "rank_only": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "WAITING"
+      },
+      "actual_graph": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "READY"
+      },
+      "topological_order": [
+        1,
+        2,
+        3
+      ],
+      "graph_matches": true,
+      "rank_matches": false,
+      "rank_false_waiting_or_blocked": [
+        3
+      ]
+    },
+    {
+      "case": "delayed_branch",
+      "status": {
+        "1": "COMPLETED",
+        "2": "DELAYED",
+        "3": "OPEN",
+        "4": "OPEN"
+      },
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "rank_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "oracle_valid_orders": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          2,
+          4
+        ]
+      ],
+      "checklist": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "READY",
+        "4": "BLOCKED"
+      },
+      "rank_only": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "BLOCKED",
+        "4": "BLOCKED"
+      },
+      "actual_graph": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "READY",
+        "4": "BLOCKED"
+      },
+      "topological_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "graph_matches": true,
+      "rank_matches": false,
+      "rank_false_waiting_or_blocked": [
+        3
+      ]
+    },
+    {
+      "case": "join",
+      "status": {
+        "1": "COMPLETED",
+        "2": "OPEN",
+        "3": "COMPLETED",
+        "4": "OPEN"
+      },
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "rank_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "oracle_valid_orders": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          4
+        ]
+      ],
+      "checklist": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "DONE",
+        "4": "WAITING"
+      },
+      "rank_only": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "DONE",
+        "4": "WAITING"
+      },
+      "actual_graph": {
+        "1": "DONE",
+        "2": "READY",
+        "3": "DONE",
+        "4": "WAITING"
+      },
+      "topological_order": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "graph_matches": true,
+      "rank_matches": true,
+      "rank_false_waiting_or_blocked": []
+    },
+    {
+      "case": "cycle",
+      "status": {
+        "1": "OPEN",
+        "2": "OPEN",
+        "3": "OPEN"
+      },
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "rank_order": [
+        1,
+        2,
+        3
+      ],
+      "oracle_valid_orders": [],
+      "checklist": {
+        "1": "CYCLIC",
+        "2": "CYCLIC",
+        "3": "CYCLIC"
+      },
+      "rank_only": {
+        "1": "READY",
+        "2": "WAITING",
+        "3": "WAITING"
+      },
+      "actual_graph": {
+        "1": "CYCLIC",
+        "2": "CYCLIC",
+        "3": "CYCLIC"
+      },
+      "topological_order": [],
+      "graph_matches": true,
+      "rank_matches": false,
+      "rank_false_waiting_or_blocked": []
+    }
+  ],
+  "cycle_probe": {
+    "edges": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "proposed": [
+      3,
+      1
+    ],
+    "actual_cycle": [
+      3,
+      1,
+      2,
+      3
+    ]
+  },
+  "manifest": {
+    "commit": "5d1edab9879a0deb99d006cb750a2bf6061801c4",
+    "archive_sha256": "60dec70392df32132fd6dc9f102b92538a841c51e6483f0b0b1d688e51a81681",
+    "python": "3.13.5",
+    "sqlalchemy": "2.0.50",
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "fixtures": "C17/C26 content paraphrases plus explicitly hypothetical engineering operations; no participant study or real meeting transcript",
+    "scope": "direct backend route calls with isolated in-memory SQLite; graph service calls; prototype alternatives; no source modifications or API/network"
+  }
+}

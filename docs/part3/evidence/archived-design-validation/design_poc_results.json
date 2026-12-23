@@ -1,0 +1,295 @@
+{
+  "source_archive": "DecisionTrace-main.zip",
+  "source_sha256": "c9f058523c75b60e676d7af190c924e23757b6951cda93627f793bd06672ca9a",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope": "Direct route functions + in-memory SQLite. No live HTTP/authentication/concurrency/UI tests. B is a temporary experimental patch, not a repository change. V1/V2 are engineering fixtures.",
+  "variants": {
+    "A_part_II_archive": {
+      "cases": [
+        {
+          "id": "P1",
+          "case": "draft",
+          "expected": {
+            "response": "HTTP 400",
+            "states": [
+              "V1:None"
+            ]
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "states": [
+              "V1:APPROVED"
+            ]
+          },
+          "pass": false
+        },
+        {
+          "id": "P2",
+          "case": "before",
+          "expected": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "pass": true
+        },
+        {
+          "id": "P3",
+          "case": "select",
+          "expected": {
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "actual": {
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "id": "P4",
+          "case": "implicit",
+          "expected": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "bound_to_v1": false
+          },
+          "pass": false
+        },
+        {
+          "id": "P5",
+          "case": "explicit",
+          "expected": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "pass": true
+        },
+        {
+          "id": "P6",
+          "case": "wrong",
+          "expected": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "pass": true
+        },
+        {
+          "id": "P7",
+          "case": "edit",
+          "expected": {
+            "response": "HTTP 400",
+            "unchanged": true,
+            "status": "APPROVED"
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "unchanged": false,
+            "status": "APPROVED"
+          },
+          "pass": false
+        },
+        {
+          "id": "P8",
+          "case": "append",
+          "expected": {
+            "response": "HTTP 400",
+            "nodes": 2
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "nodes": 2
+          },
+          "pass": true
+        },
+        {
+          "id": "P9",
+          "case": "note",
+          "expected": {
+            "response": "ACCEPTED",
+            "note_on_v1": true,
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "note_on_v1": true,
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "passed": 6,
+      "total": 9,
+      "regression_exit_code": 0,
+      "regression_log": "----------------------------------------------------------------------\nRan 40 tests in 0.463s\n\nOK"
+    },
+    "B_experimental_refinement": {
+      "cases": [
+        {
+          "id": "P1",
+          "case": "draft",
+          "expected": {
+            "response": "HTTP 400",
+            "states": [
+              "V1:None"
+            ]
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "states": [
+              "V1:None"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "id": "P2",
+          "case": "before",
+          "expected": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "pass": true
+        },
+        {
+          "id": "P3",
+          "case": "select",
+          "expected": {
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "actual": {
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "id": "P4",
+          "case": "implicit",
+          "expected": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "pass": true
+        },
+        {
+          "id": "P5",
+          "case": "explicit",
+          "expected": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "bound_to_v1": true
+          },
+          "pass": true
+        },
+        {
+          "id": "P6",
+          "case": "wrong",
+          "expected": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "tasks": 0
+          },
+          "pass": true
+        },
+        {
+          "id": "P7",
+          "case": "edit",
+          "expected": {
+            "response": "HTTP 400",
+            "unchanged": true,
+            "status": "APPROVED"
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "unchanged": true,
+            "status": "APPROVED"
+          },
+          "pass": true
+        },
+        {
+          "id": "P8",
+          "case": "append",
+          "expected": {
+            "response": "HTTP 400",
+            "nodes": 2
+          },
+          "actual": {
+            "response": "HTTP 400",
+            "nodes": 2
+          },
+          "pass": true
+        },
+        {
+          "id": "P9",
+          "case": "note",
+          "expected": {
+            "response": "ACCEPTED",
+            "note_on_v1": true,
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "actual": {
+            "response": "ACCEPTED",
+            "note_on_v1": true,
+            "states": [
+              "V1:APPROVED",
+              "V2:REJECTED"
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "passed": 9,
+      "total": 9,
+      "regression_exit_code": 0,
+      "regression_log": "----------------------------------------------------------------------\nRan 40 tests in 0.446s\n\nOK"
+    }
+  }
+}
