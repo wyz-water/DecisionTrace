@@ -1,1 +1,0 @@
-PASS: 286 matching locale keys; 259 required call-site/status/error keys; interpolation, plural forms and graph label wiring.

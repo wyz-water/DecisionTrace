@@ -1,13 +1,17 @@
 # Prototype and PoC implementation scope
 
-Repository: https://github.com/wyz-water/DecisionTrace . Use the root README to run the local prototype. Final submitted source archive identifies commit `5d1edab9879a0deb99d006cb750a2bf6061801c4`; remote branch status was not checked. The archive was tested without altering application source.
+## Running the prototype
 
-| Implemented | Why / evidence |
-|---|---|
-| Discussion intake, extraction and candidate review | Preserve original context while allowing human correction; backend tests and limited synthetic comparison |
-| Chains, submission, verdict and comments | Represent revision and guide selected decisions; final 9/9 checks and historical browser evidence |
-| Tasks, dependencies, derived readiness | Trace selected choices to execution and reject invalid order; sequential API tests and historical demo |
-| Bilingual UI | Support the team's working languages; historical browser regression and final static check |
-| Local SQLite and optional external extraction | Low configuration cost; no need for live model calls to exercise core workflow |
+Use the root README. The revised source and `eval/` are included in this archive. The original repository URL and the final Part III commit URL must be provided by the team after review and push; the archive does not constitute a remote repository or deployed service.
 
-Final checks: 56/56 backend tests and 9/9 targeted direct-route cases; static localisation check 286/259 keys. Historical lint/build and initial/U01 browser results remain in the evidence folders. No new full browser/build or DeepSeek run. No deployed trial account, verified identity, project authorisation, transactional concurrency guarantee, immutable submission snapshot or proven user benefit. See `12-design-rationale-post-defence.md` and `evidence/final-source-verification/`.
+| Component | Implemented in this revision | Evidence |
+|---|---|---|
+| Discussion import, extraction, candidate review | Existing workflow retained; source validation and provenance improved | Backend tests and offline runs |
+| Chains, submission, verdicts | Existing workflow plus server-side invariants | HTTP regression suite |
+| Tasks and dependencies | Create/delete edges, duplicate/cycle/project validation, computed board | HTTP regression suite; React UI source added |
+| Local demo | Two-group seed data; schema initializes before seed | Seed command succeeded |
+| Evaluation | Pre/post rule comparison, strict optional LLM runner, field metrics, fixed-unit kappa and offline controlled scenario annotation workflow | `eval/runs/` |
+| Authentication / production deployment | Not implemented | Open risk |
+| Frontend startup, lint and build | Team reports local checks passed | Full browser workflow acceptance remains pending |
+
+No live DeepSeek requests or participant studies were performed. The optional LLM path must be tested with appropriate credentials and permission to transmit the discussion text. Controlled scenario annotations, actual experimental results, recorded demo video, slide deck and team-approved repository link remain to be completed. Historical real-meeting evidence is unavailable and is recorded as a limitation. The included presentation outline is not a recorded demo or a finished slide deck.
