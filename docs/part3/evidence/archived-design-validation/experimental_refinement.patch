@@ -1,0 +1,47 @@
+--- a/backend/app/routes/chains.py
++++ b/backend/app/routes/chains.py
+@@ -356,6 +356,8 @@
+         )
+ 
+     if status is not None:
++        if chain.submitted_at is None:
++            raise HTTPException(status_code=400, detail="Submit the chain before a verdict")
+         if status not in TEACHER_STATUSES:
+             raise HTTPException(
+                 status_code=400,
+@@ -472,13 +474,13 @@
+     decision_id = request.decision_id
+ 
+     if decision_id is None:
+-        latest_node = (
+-            db.query(Decision)
+-            .filter(Decision.chain_id == chain.id)
+-            .order_by(Decision.created_at.desc(), Decision.id.desc())
+-            .first()
+-        )
+-        decision_id = latest_node.id if latest_node else None
++        approved = db.query(Decision).filter(
++            Decision.chain_id == chain.id,
++            Decision.teacher_status == "APPROVED",
++        ).all()
++        if len(approved) != 1:
++            raise HTTPException(status_code=400, detail="Exactly one approved decision is required")
++        decision_id = approved[0].id
+     else:
+         node = db.query(Decision).filter(
+             Decision.id == decision_id,
+--- a/backend/app/routes/decisions.py
++++ b/backend/app/routes/decisions.py
+@@ -127,6 +127,12 @@
+             detail="Decision not found"
+         )
+ 
++    if decision.chain_id is not None and db.query(Decision).filter(
++        Decision.chain_id == decision.chain_id,
++        Decision.teacher_status == "APPROVED",
++    ).first() is not None:
++        raise HTTPException(status_code=400, detail="Approved chain is locked")
++
+     old_title = decision.title
+     old_rationale = decision.rationale
+     old_status = decision.status

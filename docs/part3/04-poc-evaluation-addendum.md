@@ -1,21 +1,7 @@
-# PoC tooling addendum — revised evaluation scope
+# Post-defence evaluation scope
 
-The previous real-meeting evaluation tooling is retained if installed, but
-the active Part III plan now uses `10-controlled-evaluation-protocol.md` and
-`eval/controlled_pilot/`. Historical meeting data is unavailable according
-to the team. The new module includes 20 fictional AI-authored scenarios, with
-120 fixed units and no prefilled human labels. It is not a claim of a real
-pilot or independent human-authored corpus.
+The original protocol and completed R01 are retained as historical auxiliary technical evaluation. AI-authored fictional discussions are not representative meetings. Report and reveal JSON are available, but the full frozen workspace is not tracked. The first annotation gate failed and the revision was post-hoc; neither algorithm met all adoption conditions. Do not describe the synthetic corpus as a completed real-user study.
 
-The separate controlled tool directory preserves the earlier workflows for
-annotation, agreement, freezing, blind scoring, gate counts, timing analysis
-and report generation. The controlled corpus is explicitly tagged in its
-manifest and generated extraction report. The self-tests use temporary
-synthetic fixtures and mocked model calls; no actual controlled scenario
-extraction scores, live LLM calls or participant observations have been made
-in this generation session. See `eval/controlled_pilot/verification-log.txt`.
+Why evaluate approval–execution integrity: the revised design allows approval of an earlier version. Without server-side constraints, an unsubmitted chain can receive a verdict, a missing task decision can resolve to the newest version, or accepted content can change silently. The archived reproduction compared A (original Part II, 6/9) with B (isolated refinement, 9/9), retaining 40/40 original tests. Final source C independently passes 9/9 and 56/56 existing tests with no patch. These are engineering validation and regression reproduction. They do not establish that chains or compulsory approval are superior to a good log. The design question, alternatives, method, consequences and limits are detailed in `12-design-rationale-post-defence.md`; raw evidence is under `evidence/archived-design-validation/` and `evidence/final-source-verification/`.
 
-The original development fixture metrics and sequential backend API PoCs
-remain in `04-poc-evaluation.md`. Actual controlled extraction scores and
-participant observations must be recorded after execution, without conflating
-them with either development results or self-test outputs.
+The team did not run a new model, user or browser experiment for this update. Equal-quality effort and review benefits remain open. Preserve raw results rather than inventing a stronger PoC claim.

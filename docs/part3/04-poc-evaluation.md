@@ -320,3 +320,12 @@ Section 3, with their respective original evidence directories. All 12
 original checklist items have passing evidence across these runs. A formal
 human-efficiency experiment and fresh-discussion comparison are not established
 by the supplied evidence.
+
+
+## 5. Post-defence evidence scope and final-source retest
+
+The archived A/B reproduction and final-source C retest are described in `04-poc-evaluation-addendum.md` and `12-design-rationale-post-defence.md`. C passes the same nine cases and its own 56 backend tests; no new external-model or user experiment. Existing results are auxiliary technical and implementation evidence, not measured superiority over alternative designs. See `evidence/final-source-verification/`.
+
+## 6. V6 alternative-design PoCs and consistency audit
+
+See `13-design-alternative-poc-EN.md` (and the CN counterpart) for the three new comparisons, rationale and implications. Re-execution reproduced the entire recorded result JSON. The rule-development rerun also reproduces the detection and field metrics. Its Git archive fixture uses CRLF; normalising CRLF to LF reproduces the historical SHA-256. Keep the original files and do not confuse this with the untracked R01 frozen workspace. See `14-final-consistency-audit.md` for current scope and raw rerun outputs.

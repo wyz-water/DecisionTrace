@@ -1,0 +1,16 @@
+TRACE {'versioned_event_log': 7, 'final_chain': 7}
+SUBMISSION 4 6
+new_unsubmitted {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': False} {'approved': False, 'task_created': False, 'approved_count': 0, 'target_matches_submission': False}
+edited_unsubmitted {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': False} {'approved': False, 'task_created': False, 'approved_count': 0, 'target_matches_submission': False}
+older_unchanged {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True} {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True}
+new_resubmitted {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True} {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True}
+edited_resubmitted {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True} {'approved': True, 'task_created': True, 'approved_count': 1, 'target_matches_submission': True}
+note_on_draft {'note_accepted': True, 'approved_count': 0} {'note_accepted': True, 'approved_count': 0}
+DEPENDENCIES 2 6
+independent {'1': 'READY', '2': 'WAITING', '3': 'WAITING'} {'1': 'READY', '2': 'READY', '3': 'READY'} [2, 3]
+linear {'1': 'READY', '2': 'WAITING', '3': 'WAITING'} {'1': 'READY', '2': 'WAITING', '3': 'WAITING'} []
+parallel_after_design {'1': 'DONE', '2': 'READY', '3': 'WAITING'} {'1': 'DONE', '2': 'READY', '3': 'READY'} [3]
+delayed_branch {'1': 'DONE', '2': 'READY', '3': 'BLOCKED', '4': 'BLOCKED'} {'1': 'DONE', '2': 'READY', '3': 'READY', '4': 'BLOCKED'} [3]
+join {'1': 'DONE', '2': 'READY', '3': 'DONE', '4': 'WAITING'} {'1': 'DONE', '2': 'READY', '3': 'DONE', '4': 'WAITING'} []
+cycle {'1': 'READY', '2': 'WAITING', '3': 'WAITING'} {'1': 'CYCLIC', '2': 'CYCLIC', '3': 'CYCLIC'} []
+CYCLE {'edges': [[1, 2], [2, 3]], 'proposed': [3, 1], 'actual_cycle': [3, 1, 2, 3]}
